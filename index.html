@@ -414,7 +414,7 @@
         var PHONE = w || "601176069766";
         var ID = clean(P.get("id"), 12).toUpperCase();
         if (!/^E-\d{5,8}$/.test(ID)) ID = w ? "" : "E-0080588";
-        function pretty(p) { var l = "0" + p.slice(1); return l.slice(0, 3) + "-" + l.slice(3, 7) + " " + l.slice(7); }
+        function pretty(p) { var l = p.slice(1); var r = l.slice(3); return l.slice(0, 3) + "-" + r.slice(0, r.length - 4) + " " + r.slice(-4); }
         document.querySelectorAll('[data-agent="nama"]').forEach(function (e) { e.textContent = NAMA; });
         document.querySelectorAll('[data-agent="telefon"]').forEach(function (e) { e.textContent = pretty(PHONE); });
         document.querySelectorAll('[data-agent="id"]').forEach(function (e) { e.textContent = ID || "-"; });
