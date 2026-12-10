@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strategi Eastel Success System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      /* ---------- Luxury & official theme: navy, ivory, champagne gold ---------- */
+      :root {
+        --x-serif: "Inter", "Helvetica Neue", Arial, sans-serif;
+        --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+        color-scheme: dark;
+        --x-navy: #1b0430;
+        --x-bg: #1b0430;
+        --x-band-bg: #340659;
+        --x-violet: #660699;
+        --x-card: #340659;
+        --x-grad: linear-gradient(140deg, #660699 0%, #340659 60%);
+        --x-hl: #4e2645;
+        --x-gold: #f2b632;
+        --x-gold-soft: #f7c95a;
+        --x-gold-text: #f2b632;
+        --x-gold-line: #f2b632;
+        --text-primary: #fbf4ee;
+        --text-secondary: #e3c8b7;
+        --text-tertiary: #e3c8b7;
+        --text-primary-on: #1b0430;
+        --text-secondary-on: #e3c8b7;
+        --fill-primary: #f2b632;
+        --fill-primary-on: #1b0430;
+        --fill-tertiary: #340659;
+        --fill-segment: #340659;
+        --stroke-primary: transparent;
+        --stroke-secondary: transparent;
+        --hover-wash: rgb(251 244 238 / 0.07);
+        --hero-surface: #340659;
+        --mat-agent: #340659;
+      }
+      html, body { background: var(--x-bg); color: var(--text-primary); }
+
+      /* Purple bands carried edge to edge, text kept light. */
+      .x-band, .x-lux .foot {
+        --text-primary: #fbf4ee;
+        --text-secondary: #e3c8b7;
+        --text-primary-on: #1b0430;
+        --fill-primary: #f2b632;
+        --fill-primary-on: #1b0430;
+        --fill-tertiary: #4a0f78;
+        --stroke-primary: transparent;
+        --stroke-secondary: transparent;
+        --hover-wash: rgb(251 244 238 / 0.07);
+        --x-gold-text: #f2b632;
+        --x-gold-line: #f2b632;
+        --x-navy: #340659;
+        background-color: var(--x-navy);
+        color: var(--text-primary);
+        box-shadow: 0 0 0 100vmax var(--x-navy);
+        clip-path: inset(0 -100vmax);
+      }
+
+      /* Sections: one rhythm, one left edge. */
+      .x-lux .section {
+        padding-block: clamp(56px, 7vw, 96px);
+        border-top: 1px solid var(--stroke-secondary);
+      }
+      .x-lux .section.x-band, .x-lux .x-band + .section { border-top: 0; }
+      .x-lux .section > * + * { margin-top: 28px; }
+      .x-lux .section > .head + * { margin-top: 0; }
+      .x-lux .head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        margin-bottom: 40px;
+        max-width: 760px;
+      }
+      .x-lux .head__eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font: var(--weight-medium) var(--size-caption) / 1.3 var(--sans);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+      }
+      .x-num {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font: var(--weight-medium) 15px / 1 var(--x-serif);
+        letter-spacing: 0.04em;
+        color: var(--x-gold-text);
+      }
+      .x-num::after { content: none; display: none; }
+      .x-lux .head h2 {
+        font: var(--weight-regular) clamp(28px, 3.4vw, 40px) / 1.2 var(--x-serif);
+        letter-spacing: -0.005em;
+      }
+      .x-lux .head__sub {
+        justify-self: start;
+        text-align: left;
+        max-width: 60ch;
+        font-size: var(--size-prose);
+        color: var(--text-secondary);
+      }
+
+      /* Buttons: one size, gold outline; one solid gold primary per section. */
+      .x-lux .btn {
+        min-height: var(--tap);
+        padding: 0 22px;
+        justify-content: center;
+        border-radius: 4px;
+        border: 1px solid var(--x-gold-line);
+        background: transparent;
+        color: var(--text-primary);
+        font: var(--weight-medium) var(--size-small) / 1.2 var(--sans);
+        letter-spacing: 0.02em;
+      }
+      /* Same-window external links keep the ↗ mark they had with target="_blank" */
+      .x-lux .btn[href^="http"]::after { content: "\2197"; font-size: 11px; color: currentColor; opacity: 0.6; }
+      .x-lux .btn.x-primary { background: var(--x-gold); border-color: var(--x-gold); color: var(--x-navy); }
+      .x-lux .btn.x-primary:hover { box-shadow: inset 0 0 0 100px #ffffff26; }
+      .x-lux .links { gap: 12px; }
+
+      /* Hero: navy band with logos, copy, callout and photo. */
+      .x-top { padding-block: clamp(40px, 6vw, 72px); display: grid; gap: clamp(32px, 4vw, 48px); }
+      .x-lux .x-top .hero {
+        min-height: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: var(--x-navy);
+        background-image: none;
+        color: var(--text-primary);
+        align-items: flex-start;
+        gap: 40px;
+      }
+      .x-lux .x-top .hero::after { display: none; }
+      .x-lux .x-top .hero__copy { padding: 0; gap: 18px; max-width: 40rem; }
+      .x-logos { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+      .x-logos img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--x-gold-line);
+        background: #faf7f0;
+      }
+      .x-lux .hero__eyebrow {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        font: var(--weight-medium) var(--size-caption) / 1.3 var(--sans);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--x-gold-text);
+      }
+      .x-lux .hero h1 { font: var(--weight-regular) clamp(36px, 5.4vw, 58px) / 1.1 var(--x-serif); }
+      .x-lux .hero__sub {
+        max-width: 44ch;
+        padding-top: 4px;
+        border-top: 0;
+        font: var(--weight-regular) var(--size-lede) / 1.45 var(--sans);
+        color: var(--text-secondary);
+      }
+      .x-lux .callout {
+        max-width: none;
+        box-sizing: border-box;
+        min-width: 0;
+        padding: 24px;
+        border-radius: var(--r-m);
+        border: 0;
+        outline: 0;
+        background: var(--fill-tertiary);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: none;
+        gap: 14px;
+      }
+      .x-lux .callout__head {
+        font: var(--weight-medium) var(--size-caption) / 1.3 var(--sans);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--x-gold-text);
+      }
+      .x-lux .callout__head svg { color: currentColor; }
+      .x-lux .callout__lead { font-size: var(--size-prose); line-height: 1.5; }
+      .x-lux .callout__lead strong { display: block; font: var(--weight-regular) 22px / 1.25 var(--x-serif); margin-bottom: 6px; }
+      .x-lux .x-top .hero > .callout { background: #13213f; width: min(360px, 100%); flex: none; }
+      .x-lux .x-band .callout { background-color: #13213f; }
+      @media (min-width: 900px) { .x-lux .x-top .hero > .callout { margin: 0 0 0 auto; position: static; } }
+      @media (max-width: 899px) { .x-lux .x-top .hero > .callout { position: static; margin: 0; width: 100%; max-width: 100%; align-self: stretch; } }
+      .x-hero-photo { margin: 0; }
+      .x-hero-photo img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--stroke-primary); }
+
+      /* Figures in gold. */
+      .x-lux .stats { padding-top: 0; }
+      /* Spacing only: no rules between or under the figures. */
+      .x-lux .stats { column-gap: 48px; }
+      .x-lux .stats .stat,
+      .x-lux .stats .stat:first-child,
+      .x-lux .stats .stat:nth-child(even) { padding: 4px 0; border: 0; }
+      .x-lux .stat__fig { font: var(--weight-regular) clamp(34px, 4.4vw, 48px) / 1.1 var(--x-serif); color: var(--x-gold-text); }
+      .x-lux .stat__label { font-size: var(--size-small); line-height: 1.4; }
+      @media (max-width: 760px) {
+        .x-lux .stats { display: grid; grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); row-gap: 24px; column-gap: 0; }
+        .x-lux .stats .stat,
+        .x-lux .stats .stat:first-child,
+        .x-lux .stats .stat:nth-child(even) { grid-column: auto; grid-template-columns: none; grid-template-rows: auto; gap: 4px; padding: 0; border: 0; }
+        .x-lux .stat__fig { font-size: 32px; }
+      }
+      .x-lux .breakdown dd { font-weight: var(--weight-medium); }
+      .x-lux .breakdown .row--total { border-top-color: var(--x-gold-line); }
+      .x-lux .breakdown .row--total dd { font: var(--weight-regular) clamp(28px, 3vw, 36px) / 1.1 var(--x-serif); color: var(--x-gold-text); }
+
+      /* Tables as rate cards: gold header rule, plain rows, numbers right. */
+      .x-lux table { font-size: var(--size-small); }
+      .x-lux caption { font: var(--weight-medium) var(--size-small) / 1.4 var(--sans); color: var(--text-primary); padding-bottom: 12px; }
+      .x-lux thead th {
+        font: var(--weight-medium) var(--size-caption) / 1.3 var(--sans);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        border-bottom: 1px solid var(--x-gold-line);
+        padding-bottom: 10px;
+      }
+      .x-lux th, .x-lux td { padding-block: 14px; }
+      .x-lux tbody th { font-weight: var(--weight-medium); }
+      .x-lux td, .x-lux thead th:not(:first-child) { text-align: right; white-space: nowrap; }
+      .x-lux td small { white-space: normal; }
+      .x-lux td.num { font-weight: var(--weight-medium); }
+      .x-lux tr.is-highlight > * { background: var(--fill-tertiary); }
+      .x-lux tr.is-highlight td.num { font-weight: var(--weight-bold); }
+      /* Keep every table a real table at every width (the kit turns rows into cards on phones),
+         so each value sits under its header and the wrapper scrolls header and body together. */
+      .x-lux .pair > * { min-width: 0; }
+      .x-lux .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .x-lux .table-wrap table { display: table; width: 100%; table-layout: auto; border-collapse: collapse; }
+      .x-lux .table-wrap caption { display: table-caption; text-align: left; }
+      .x-lux .table-wrap thead { display: table-header-group; }
+      .x-lux .table-wrap tbody { display: table-row-group; }
+      .x-lux .table-wrap thead tr,
+      .x-lux .table-wrap tbody tr,
+      .x-lux .table-wrap tbody tr.is-highlight { display: table-row; flex: none; padding: 0; margin: 0; border: 0; background: none; }
+      .x-lux .table-wrap thead tr > *,
+      .x-lux .table-wrap tbody tr > *,
+      .x-lux .table-wrap tbody td.is-empty {
+        display: table-cell;
+        flex: none;
+        vertical-align: top;
+        padding: 14px 12px;
+        border-bottom: 1px solid var(--stroke-secondary);
+      }
+      .x-lux .table-wrap thead tr > * { padding-top: 0; padding-bottom: 10px; border-bottom: 1px solid var(--x-gold-line); vertical-align: bottom; }
+      .x-lux .table-wrap tr > :first-child { text-align: left; width: auto; white-space: nowrap; }
+      .x-lux .table-wrap tr > :first-child small { white-space: normal; min-width: 14ch; font-weight: var(--weight-regular); }
+      .x-lux .table-wrap tr > :not(:first-child) { text-align: right; white-space: nowrap; }
+      .x-lux .table-wrap tbody tr:last-child > * { border-bottom: 0; }
+      .x-lux .table-wrap tbody tr.is-highlight > * { background: var(--fill-tertiary); }
+      .x-lux .table-wrap tbody td[data-label]::before { content: none; display: none; }
+      .x-lux .table-wrap td small { white-space: nowrap; }
+      /* Wide tables size to their content and scroll inside their card. */
+      .x-wide { min-width: 0; }
+      @media (max-width: 599px) {
+        .x-lux .table-wrap thead tr > :not(:first-child) { white-space: normal; }
+      }
+
+      /* The one note style for every income example. */
+      .x-note {
+        width: fit-content;
+        max-width: 100%;
+        padding: 8px 14px;
+        border: 1px solid var(--x-gold-line);
+        border-radius: 4px;
+        font: var(--weight-medium) var(--size-caption) / 1.45 var(--sans);
+        letter-spacing: 0.04em;
+        color: var(--x-gold-text);
+      }
+      .x-lux .fineprint { line-height: 1.5; }
+
+      /* Lists, steps, cards: hairlines, no boxes. */
+      .x-list { margin: 0; padding: 0; list-style: none; max-width: 72ch; }
+      .x-list li { padding: 12px 0 12px 22px; border-bottom: 1px solid var(--stroke-secondary); position: relative; line-height: 1.5; }
+      .x-list li:last-child { border-bottom: 0; }
+      .x-list li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--x-gold); }
+      .x-list__head { font: var(--weight-medium) var(--size-caption) / 1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-secondary); }
+      .x-lux .section > .x-list__head + .x-list { margin-top: 8px; }
+      .x-lux .step { border-bottom-color: var(--stroke-secondary); }
+      .x-lux .step__num { font: var(--weight-regular) 48px / 1 var(--x-serif); color: var(--x-gold-text); }
+      .x-lux .step__eyebrow { font: var(--weight-medium) var(--size-caption) / 1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; }
+      .x-lux .step h3, .x-lux .cards h3 { font: var(--weight-regular) 24px / 1.25 var(--x-serif); }
+      .x-lux .step ul:not(.step__pills) { margin: 0; padding-left: 18px; line-height: 1.6; }
+      .x-lux .step p { line-height: 1.6; max-width: 62ch; }
+      .x-lux .step__pills li { border-color: var(--x-gold-line); border-radius: 4px; }
+      .x-lux .cards { gap: 32px; }
+      .x-lux .cards > div { padding: 0; border-radius: 0; background: none; border: 0; }
+      .x-lux .cards p { line-height: 1.55; color: var(--text-secondary); }
+      .x-lux .checklist { max-width: 760px; }
+      .x-lux .checklist__item { font-weight: var(--weight-regular); font-size: var(--size-prose); padding-left: 22px; position: relative; }
+      .x-lux .checklist__item::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 6px; height: 6px; border-radius: 50%; background: var(--x-gold); }
+
+      /* Nav and footer. */
+      .x-lux .nav { --mat-inverse: color-mix(in srgb, var(--x-navy) 92%, transparent); --text-primary-on: #f4efe3; --text-secondary-on: #c9c4b6; --fill-segment: #24314f; --hover-wash-primary-on: #ffffff1a; }
+      .x-lux .nav .seg a[aria-current="true"] { background: var(--x-gold); color: var(--x-navy); }
+      .x-lux .foot {
+        padding-block: 48px 8px;
+        border-top: 0;
+        clip-path: inset(-16px -100vmax -100vmax);
+        gap: 24px 32px;
+      }
+      .x-foot-brand { font: var(--weight-regular) 20px / 1.3 var(--x-serif); color: var(--text-primary); }
+      .x-foot-copy { display: grid; gap: 6px; }
+      .x-foot-small { font-size: var(--size-caption); color: var(--text-secondary); }
+      .x-lux .foot nav a { background: transparent; border: 1px solid var(--stroke-secondary); }
+
+      .x-wa-sticky { display: none; }
+      @media (max-width: 720px) {
+        .x-wa-sticky {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: fixed;
+          left: var(--gutter);
+          right: var(--gutter);
+          bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+          z-index: 50;
+          min-height: 48px;
+          border-radius: 4px;
+          background: var(--x-gold);
+          color: var(--x-navy);
+          font: var(--weight-medium) var(--size-small) / 1.2 var(--sans);
+          letter-spacing: 0.02em;
+          text-decoration: none;
+          box-shadow: 0 8px 28px #0e1a3340;
+        }
+        .page { padding-bottom: calc(var(--tap) + 32px); }
+      }
+
+      /* Clean corporate sans: Inter everywhere, bold headings, lining figures. */
+      body, body * {
+        font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      body { font-weight: 400; }
+      h1, h2, h3,
+      .x-lux .hero h1,
+      .x-lux .head h2,
+      .x-lux .step h3, .x-lux .cards h3,
+      .x-lux .callout__lead strong,
+      .x-lux .stat__fig,
+      .x-lux .breakdown .row--total dd,
+      .x-lux .step__num,
+      .x-num,
+      .x-foot-brand { font-weight: 700; letter-spacing: -0.01em; }
+      .x-num { letter-spacing: 0.04em; }
+
+      /* ===== Purple and gold, matching the banner: filled panels, no outlines or dividers ===== */
+      .x-lux .section, .x-lux .section.x-band { border-top: 0; }
+      .x-lux .nav { --mat-inverse: rgb(27 4 48 / 0.92); --text-primary-on: #fbf4ee; --text-secondary-on: #e3c8b7; --fill-segment: #340659; --hover-wash-primary-on: rgb(251 244 238 / 0.12); border-color: transparent; }
+      .x-lux .nav .seg a[aria-current="true"] { background: var(--x-gold); color: #1b0430; }
+
+      /* Buttons: solid purple secondary, solid gold primary, no outlines. */
+      .x-lux .btn { border: 0; border-radius: var(--r-s); background: var(--x-violet); color: #ffffff; }
+      .x-lux .btn:hover { box-shadow: none; background: #7a12b3; }
+      .x-lux .btn[href^="http"]::after { opacity: 0.8; }
+      .x-lux .btn.x-primary { background: var(--x-gold); border: 0; color: #1b0430; }
+      .x-lux .btn.x-primary:hover { background: var(--x-gold-soft); box-shadow: none; }
+
+      /* Top band: the banner uncropped, then the copy card below it. */
+      .x-top { padding-block: 28px clamp(40px, 6vw, 72px); gap: 20px; background-color: var(--x-bg); box-shadow: 0 0 0 100vmax var(--x-bg); }
+      .x-hero-photo { margin: 0; }
+      .x-hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1671 / 941; object-fit: fill; border: 0; border-radius: var(--r-s); }
+      .x-lux .x-top .hero {
+        background-color: #340659;
+        background-image: linear-gradient(140deg, #660699 0%, #340659 50%, #1b0430 100%);
+        border: 0;
+        border-radius: var(--r-s);
+        padding: clamp(24px, 4vw, 48px);
+      }
+      .x-lux .x-top .hero > .callout { background: #1b0430; }
+      .x-logos img { border: 0; }
+      .x-lux .hero__eyebrow { color: var(--x-gold); }
+      .x-lux .hero__sub { color: #e3c8b7; }
+
+      /* Filled cards with the purple gradient. */
+      .x-lux .callout,
+      .x-lux .x-band .callout,
+      .x-lux .breakdown,
+      .x-lux .table-wrap,
+      .x-lux .cards > div,
+      .x-lux .steps > .step {
+        background-color: #340659;
+        background-image: var(--x-grad);
+        border: 0;
+        border-radius: var(--r-s);
+        box-shadow: none;
+      }
+      .x-lux .breakdown { padding: 12px 24px; }
+      .x-lux .table-wrap { padding: 20px 24px; }
+      .x-lux .cards { gap: 16px; }
+      .x-lux .cards > div { padding: 28px; }
+      .x-lux .cards p { color: #e3c8b7; }
+      .x-lux .steps { display: grid; gap: 12px; }
+      .x-lux .steps > .step { padding: 32px clamp(20px, 3vw, 32px); }
+      .x-lux .step ul:not(.step__pills) li + li { margin-top: 6px; }
+      .x-lux .step p { color: #e3c8b7; }
+      .x-lux .step__pills li { border: 0; border-radius: var(--r-s); background: #1b0430; color: #e3c8b7; }
+      .x-lux .step__pills b { color: var(--x-gold); }
+
+      /* Remove every divider line. */
+      .x-lux .breakdown .row, .x-lux .breakdown .row--total,
+      .x-lux th, .x-lux td,
+      .x-lux .table-wrap thead tr > *, .x-lux .table-wrap tbody tr > *,
+      .x-lux .checklist > li, .x-list li, .x-lux .step, .x-lux .stat, .x-lux .foot { border: 0; }
+      .x-lux .breakdown .row { padding-block: 10px; }
+      .x-lux .breakdown dd { color: var(--text-primary); }
+      .x-lux .breakdown .row--total { margin-top: 6px; padding-top: 14px; }
+      .x-lux .breakdown .row--total dd { color: var(--x-gold); }
+
+      /* Tables: gold headers and figures, highlighted rows tinted. */
+      .x-lux caption { color: var(--text-primary); }
+      .x-lux thead th, .x-lux .table-wrap thead tr > * { color: var(--x-gold); }
+      .x-lux td.num { color: var(--x-gold); }
+      .x-lux td.muted, .x-lux td small, .x-lux th small { color: #e3c8b7; }
+      /* Table cards: the card keeps its padding and scrolls sideways; every row, highlighted or not,
+         shares the same cell padding, so header, rows and highlights line up on the same edges. */
+      .x-lux .table-wrap {
+        margin-inline: 0;
+        padding: 24px 12px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .x-lux .table-wrap table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+        margin-block: -8px;
+      }
+      .x-lux .table-wrap caption { padding: 0 12px 4px; }
+      .x-lux .table-wrap thead tr > *,
+      .x-lux .table-wrap tbody tr > *,
+      .x-lux .table-wrap tbody tr.is-highlight > *,
+      .x-lux .table-wrap tr > :first-child,
+      .x-lux .table-wrap tr > :last-child {
+        padding: 10px 12px;
+        box-shadow: none;
+        border: 0;
+        border-radius: 0;
+      }
+      .x-lux .table-wrap thead tr > *,
+      .x-lux .table-wrap thead tr > :first-child,
+      .x-lux .table-wrap thead tr > :last-child { padding-block: 0 2px; vertical-align: bottom; }
+      .x-lux .table-wrap tbody tr > *,
+      .x-lux .table-wrap tbody tr > :first-child,
+      .x-lux .table-wrap tbody tr > :last-child { vertical-align: middle; }
+      .x-lux .table-wrap tbody tr.is-highlight > *, .x-lux tr.is-highlight > * { background: var(--x-hl); box-shadow: none; }
+      .x-lux .table-wrap tbody tr.is-highlight > :first-child { border-radius: var(--r-s) 0 0 var(--r-s); }
+      .x-lux .table-wrap tbody tr.is-highlight > :last-child { border-radius: 0 var(--r-s) var(--r-s) 0; }
+      @media (max-width: 599px) {
+        .x-lux .table-wrap { padding-inline: 8px; }
+        .x-lux .table-wrap caption { padding-inline: 10px; }
+        .x-lux .table-wrap thead tr > *,
+        .x-lux .table-wrap tbody tr > *,
+        .x-lux .table-wrap tbody tr.is-highlight > *,
+        .x-lux .table-wrap tr > :first-child,
+        .x-lux .table-wrap tr > :last-child { padding-inline: 10px; }
+      }
+
+      /* Figures in gold. */
+      .x-lux .stat__fig { color: var(--x-gold); }
+      .x-lux .stat__label { color: #e3c8b7; }
+      .x-lux .x-num, .x-lux .step__num { color: var(--x-gold); }
+      .x-lux .head__eyebrow { color: #e3c8b7; }
+
+      /* Disclaimers and small text: readable warm grey on purple. */
+      .x-note { border: 0; background: #340659; color: #e3c8b7; border-radius: var(--r-s); }
+      .x-lux .fineprint, .x-foot-small, .x-list__head { color: #e3c8b7; }
+
+      /* Lists as filled rows with spacing. */
+      .x-list { display: grid; gap: 8px; }
+      .x-list li { padding: 14px 18px 14px 38px; background: #340659; border-radius: var(--r-s); }
+      .x-list li::before { left: 18px; top: 22px; }
+      .x-lux .checklist { row-gap: 8px; }
+      .x-lux .checklist > li { padding: 14px 18px; background: #340659; border-radius: var(--r-s); }
+      .x-lux .checklist__item::before { left: 2px; }
+
+      /* Footer and sticky WhatsApp. */
+      .x-lux .foot { background-color: #340659; box-shadow: 0 0 0 100vmax #340659; margin-top: clamp(40px, 6vw, 72px); }
+      .x-foot-brand { color: var(--x-gold); }
+      .x-lux .foot nav a { border: 0; border-radius: var(--r-s); background: var(--x-violet); color: #ffffff; }
+      .x-lux .foot nav a:hover { box-shadow: none; background: #7a12b3; }
+      .x-lux .foot .badge { box-shadow: none; }
+      @media (max-width: 720px) {
+        .x-wa-sticky { background: var(--x-gold); color: #1b0430; border-radius: var(--r-s); box-shadow: 0 10px 30px rgb(10 0 20 / 0.45); }
+      }
+
+      /* Tap fix: decorative layers never catch taps; buttons sit above them. */
+      .x-lux .hero::before, .x-lux .hero::after,
+      .x-lux .hero__img, .x-hero-photo, .x-hero-photo img,
+      .x-lux .btn::before, .x-lux .btn::after,
+      .x-num::after, .x-list li::before, .x-lux .checklist__item::before { pointer-events: none; }
+      .x-lux .callout, .x-lux .links { position: relative; z-index: 2; }
+      .x-lux .btn, .x-wa-sticky {
+        position: relative;
+        z-index: 3;
+        pointer-events: auto;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (max-width: 720px) { .x-wa-sticky { position: fixed; z-index: 60; } }
+
+      /* Sticky nav: solid, and every section and heading clears it when jumped to. */
+      .x-lux .nav.glass {
+        background: #1b0430;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        z-index: 40;
+      }
+      html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 88px); }
+      .x-lux .section,
+      .x-lux .head,
+      .x-lux .head h2 { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 88px); }
+      .x-lux .section { padding-top: max(clamp(56px, 7vw, 96px), 72px); }
+    </style>
+  </head>
+  <body>
+    <div class="page x-lux" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <div class="x-band x-top">
+          <figure class="x-hero-photo">
+            <img src="strategi-dealer-hero.jpg" width="1671" height="941" alt="Strategi Dealer Eastel Success System" />
+          </figure>
+          <section class="hero">
+            <div class="hero__copy">
+              <div class="x-logos">
+                <img src="ess-logo.png" alt="Eastel Success System" width="52" height="52" />
+                <img src="eastel-logo.jpg" alt="Eastel" width="52" height="52" />
+              </div>
+              <p class="hero__eyebrow">Eastel Success System · ID <span data-config="dealerId">E-0080588</span></p>
+              <h1>Bina Pendapatan Bulanan Bersama Eastel</h1>
+              <p class="hero__sub">Sistem 5 Orang Business User Setiap Bulan: Modal Permulaan RM53 Sahaja, Komitmen RM35 Sebulan.</p>
+            </div>
+            <aside class="callout" aria-label="Mula sekarang">
+              <p class="callout__head"><span class="hark-mark" data-size="16"></span> Langkah Pertama</p>
+              <p class="callout__lead"><strong>Daftar Dealer Hari Ni.</strong> Saya Bantu Dari Pendaftaran Pertama Anda.</p>
+              <div class="links">
+                <a class="btn x-primary" href="https://eastelcore.com/checkouts/daftar/ref/eastelconnect/" data-link="checkout" target="_blank" rel="noopener noreferrer">Mula Jadi Dealer</a>
+                <a class="btn" href="https://wa.me/601176069766?text=Assalamualaikum%2C%20saya%20berminat%20nak%20jadi%20dealer%20Eastel.%20Boleh%20terangkan%3F" data-link="whatsapp" target="_blank" rel="noopener noreferrer">Tanya Saya Di WhatsApp</a>
+              </div>
+            </aside>
+          </section>
+        </div>
+
+        <section class="section" id="bayaran" data-nav="Bayaran">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">01</span> Cara Dealer Dibayar</p>
+            <h2>Dua Sumber: Komisen Reload Setiap Bulan, Dan Bonus Setiap Pendaftaran.</h2>
+            <p class="head__sub">Komisen Reload 3 Level, Ditambah Bonus Onboarding Ikut Jumlah Pendaftaran.</p>
+          </div>
+          <div class="pair">
+            <div class="breakdown">
+              <dl>
+                <div class="row"><dt>Level 1 <small>Pengguna Yang Anda Daftar Sendiri</small></dt><dd>13%</dd></div>
+                <div class="row"><dt>Level 2</dt><dd>3%</dd></div>
+                <div class="row"><dt>Level 3</dt><dd>8%</dd></div>
+                <div class="row row--total"><dt>Jumlah Komisen Reload</dt><dd>24%</dd></div>
+              </dl>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <caption>Bonus Onboarding Per Pendaftaran (Reload RM35)</caption>
+                <thead>
+                  <tr><th scope="col">Pendaftaran</th><th scope="col">Nombor Baru</th><th scope="col">MNP</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1–10</th><td class="num">RM8</td><td class="num">RM13</td></tr>
+                  <tr><th scope="row">11–30</th><td class="num">RM9</td><td class="num">RM14</td></tr>
+                  <tr><th scope="row">31–50</th><td class="num">RM10</td><td class="num">RM15</td></tr>
+                  <tr><th scope="row">51–100</th><td class="num">RM11</td><td class="num">RM17</td></tr>
+                  <tr><th scope="row">101+</th><td class="num">RM13</td><td class="num">RM20</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="fineprint">Tertakluk Terma Eastel.</p>
+          <div class="links">
+            <a class="btn" href="https://eastelcore.com/video-eastel/ref/eastelconnect/" data-link="video" target="_blank" rel="noopener noreferrer">Tonton Video Penerangan Eastel</a>
+            <a class="btn" href="https://eastelcore.com/peluang-eastel/ref/eastelconnect/" data-link="janaUntung" target="_blank" rel="noopener noreferrer">Lihat Cara Ambil Peluang Side Income Eastel</a>
+          </div>
+        </section>
+
+        <section class="section x-band" id="modal" data-nav="Modal">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">02</span> Modal &amp; Komitmen</p>
+            <h2>Kurang RM2 Sehari Untuk Jalankan Bisnes Sendiri.</h2>
+            <p class="head__sub">Sekali Bayar Untuk Mula, Kemudian Pelan Reload Bulanan.</p>
+          </div>
+          <section class="stats">
+            <div class="stat"><span class="stat__fig">RM53</span><span class="stat__label">Modal Permulaan RM53 Sahaja, Sekali Bayar</span></div>
+            <div class="stat"><span class="stat__fig">RM35</span><span class="stat__label">Setiap Bulan: Pelan Reload RM35</span></div>
+            <div class="stat"><span class="stat__fig">&lt;RM2</span><span class="stat__label">Sehari</span></div>
+          </section>
+        </section>
+
+        <section class="section" id="lima" data-nav="5 Business User">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">03</span> Pengiraan 5 Business User</p>
+            <h2>Kenapa 5 Orang Business User Setiap Bulan Dah Cukup.</h2>
+            <p class="head__sub">Bagaimana Pendapatan Bertambah Bila Anda Konsisten Setiap Bulan.</p>
+          </div>
+          <p class="x-note">Contoh Pengiraan, Bukan Jaminan Pendapatan</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Bulan</th><th scope="col">Bonus Onboarding</th><th scope="col">Komisen Reload</th><th scope="col">Jumlah</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Bulan 1 <small>5 Pendaftaran × RM8–RM13</small></th>
+                  <td class="num">RM40–RM65</td><td class="muted">Belum Ada</td><td class="num">RM40–RM65</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bulan 2 <small>10 Pengguna Level 1, Reload RM35 × 13%</small></th>
+                  <td class="num">RM40–RM65 <small>5 Pendaftaran Baru</small></td><td class="num">RM45.50</td><td class="num">RM85.50–RM110.50</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pair">
+            <aside class="callout" aria-label="Titik pulang modal">
+              <p class="callout__head">Titik Pulang Modal</p>
+              <p class="callout__lead"><strong>5 Orang Business User Setiap Bulan Sudah Tutup Kos RM35 Sebulan Anda.</strong> Selepas Itu, Setiap Orang Baru Ialah Untung.</p>
+            </aside>
+            <div class="table-wrap">
+              <table>
+                <caption>Jika Team Anda Purata 1 Pendaftaran Seorang Sebulan</caption>
+                <thead>
+                  <tr><th scope="col">Bila</th><th scope="col">Anggaran Sebulan</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="is-highlight"><th scope="row">Bulan 6</th><td class="num">≈ RM515</td></tr>
+                  <tr class="is-highlight"><th scope="row">Bulan 12</th><td class="num">≈ RM3,720</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="fineprint">Andaian: Semua Reload RM35, Anda &amp; Team Dapatkan 1 Business User Setiap Bulan.</p>
+        </section>
+
+        <section class="section" id="berjaya" data-nav="100% Berjaya">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">04</span> Senario Terbaik</p>
+            <h2>Kiraan Jika Sistem 100% Berjaya</h2>
+            <p class="head__sub">Jika Anda Dan Setiap Ahli Konsisten Dapat 5 Business User Setiap Bulan, Bulan Demi Bulan.</p>
+          </div>
+          <p class="x-note">Contoh Pengiraan, Bukan Jaminan Pendapatan</p>
+          <section class="stats">
+            <div class="stat"><span class="stat__fig">RM7,535</span><span class="stat__label">Bersih Sebulan Pada Bulan Ke-6</span></div>
+          </section>
+          <div class="table-wrap">
+            <table class="x-wide">
+              <thead>
+                <tr><th scope="col">Bulan</th><th scope="col">Level 1</th><th scope="col">Level 2</th><th scope="col">Level 3</th><th scope="col">Bonus Daftar</th><th scope="col">Insentif Reload</th><th scope="col">Bersih Sebulan</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>5</td><td>0</td><td>0</td><td>RM40</td><td>RM22.75</td><td class="num">RM9.75</td></tr>
+                <tr><th scope="row">2</th><td>10</td><td>25</td><td>0</td><td>RM40</td><td>RM71.75</td><td class="num">RM76.75</td></tr>
+                <tr><th scope="row">3</th><td>15</td><td>75</td><td>125</td><td>RM40</td><td>RM497.00</td><td class="num">RM502.00</td></tr>
+                <tr><th scope="row">4</th><td>20</td><td>150</td><td>500</td><td>RM40</td><td>RM1,648.50</td><td class="num">RM1,653.50</td></tr>
+                <tr><th scope="row">5</th><td>25</td><td>250</td><td>1,250</td><td>RM40</td><td>RM3,876.25</td><td class="num">RM3,881.25</td></tr>
+                <tr class="is-highlight"><th scope="row">6</th><td>30</td><td>375</td><td>2,500</td><td>RM40</td><td>RM7,530.25</td><td class="num">RM7,535.25</td></tr>
+                <tr><th scope="row">9</th><td>45</td><td>900</td><td>10,500</td><td>RM40</td><td>RM30,549.75</td><td class="num">RM30,554.75</td></tr>
+                <tr class="is-highlight"><th scope="row">12</th><td>60</td><td>1,650</td><td>27,500</td><td>RM40</td><td>RM79,005.50</td><td class="num">RM79,010.50</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="x-list__head">Andaian &amp; Kiraan</p>
+          <ul class="x-list">
+            <li>Anda Dan Setiap Ahli Daftar 5 Orang Business User Setiap Bulan (Bermula Bulan Selepas Join).</li>
+            <li>Semua Reload Pakej RM35 Setiap Bulan. Insentif Dikira 3 Level Sahaja.</li>
+            <li>Insentif Reload Setiap Pengguna RM35: Level 1 13% (RM4.55), Level 2 3% (RM1.05), Level 3 8% (RM2.80).</li>
+            <li>Bonus Daftar RM8 × 5 Pendaftaran Terus (Nombor Baru). Jika MNP, RM13 Seorang.</li>
+            <li>Kos: Modal Permulaan RM53 (Sekali Bayar), Setiap Bulan: Pelan Reload RM35 Sahaja.</li>
+          </ul>
+          <p class="fineprint">Keputusan Sebenar Bergantung Pada Usaha Dan Prestasi Team.</p>
+        </section>
+
+        <section class="section" id="sasaran" data-nav="Sasaran">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">05</span> Sasaran Harian</p>
+            <h2>Satu Perbualan Serius Sehari. Itu Sahaja.</h2>
+            <p class="head__sub">Sasaran Kecil Setiap Hari Yang Membawa Kepada 5 Business User Sebulan.</p>
+          </div>
+          <section class="stats">
+            <div class="stat"><span class="stat__fig">1</span><span class="stat__label">Perbualan Serius Sehari</span></div>
+            <div class="stat"><span class="stat__fig">≈25</span><span class="stat__label">Perbualan Sebulan</span></div>
+            <div class="stat"><span class="stat__fig">≈5</span><span class="stat__label">Orang Business User Setiap Bulan</span></div>
+          </section>
+          <p class="fineprint">Berdasarkan Kadar Tutup Sekitar 20%.</p>
+        </section>
+
+        <section class="section" id="gerak-kerja" data-nav="4 Minggu">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">06</span> Gerak Kerja 4 Minggu</p>
+            <h2>Mula, Kongsi, Tutup, Duplikasi.</h2>
+            <p class="head__sub">Satu Fokus Untuk Setiap Minggu.</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">01</p><p class="step__eyebrow">Minggu 1</p></div>
+              <div>
+                <h3>Mula</h3>
+                <ul>
+                  <li>Beli SIM &amp; Aktifkan.</li>
+                  <li>Tulis Senarai 30 Nama Kenalan.</li>
+                  <li>Pasang Skrip WhatsApp (Greeting Message &amp; Quick Replies) Daripada Upline.</li>
+                </ul>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">02</p><p class="step__eyebrow">Minggu 2</p></div>
+              <div>
+                <h3>Kongsi</h3>
+                <ul class="step__pills"><li><b>5</b> Perbualan</li></ul>
+                <p>Kongsi Page Pelanggan &amp; 1 Video/Poster Setiap Hari Di WhatsApp Status, TikTok Dan Facebook. Mulakan 5 Perbualan.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">03</p><p class="step__eyebrow">Minggu 3</p></div>
+              <div>
+                <h3>Tutup</h3>
+                <ul class="step__pills"><li><b>2–3</b> Pendaftaran</li></ul>
+                <p>Susulan Hari 1, 3 Dan 7 Guna Skrip. Upline Bantu Tutup Dalam Group 3 Orang.</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">04</p><p class="step__eyebrow">Minggu 4</p></div>
+              <div>
+                <h3>Duplikasi</h3>
+                <ul class="step__pills"><li><b>5</b> Orang Business User</li></ul>
+                <p>Capai 5 Orang Business User Setiap Bulan. Bantu Setiap Orang Baru Mulakan Minggu 1 Mereka.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="harian" data-nav="Harian">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">07</span> Checklist Harian</p>
+            <h2>Empat Benda, Setiap Hari.</h2>
+            <p class="head__sub">Rutin Ringkas Yang Mengekalkan Momentum.</p>
+          </div>
+          <ul class="checklist">
+            <li><span class="checklist__item">1 Status WhatsApp</span></li>
+            <li><span class="checklist__item">1 Perbualan Baru</span></li>
+            <li><span class="checklist__item">Susulan Prospek Ikut Skrip</span></li>
+            <li><span class="checklist__item">Semak Reload Pelanggan Yang Hampir Tamat</span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="alat" data-nav="Alat">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">08</span> Alat Yang Anda Dapat</p>
+            <h2>Anda Tak Mula Kosong.</h2>
+            <p class="head__sub">Bahan Siap Guna Untuk Mula Dari Hari Pertama.</p>
+          </div>
+          <div class="cards">
+            <div><h3>Page Pelanggan Percuma</h3><p>Setelah Selesai Daftar &amp; Aktifkan Simkad</p></div>
+            <div><h3>Skrip WhatsApp</h3><p>Automatik: Greeting Message Dan Quick Replies.</p></div>
+            <div><h3>Kit Video &amp; Poster</h3><p>Bahan Baru Setiap Minggu.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="soalan" data-nav="Soalan">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">09</span> Soalan Lazim</p>
+            <h2>Yang Orang Selalu Tanya.</h2>
+            <p class="head__sub">Jawapan Ringkas Sebelum Anda Buat Keputusan.</p>
+          </div>
+          <div class="cards">
+            <div>
+              <h3>Ni Skim Ke?</h3>
+              <p>Bukan. Eastel Diurus Anchor Communications Sdn. Bhd., Berlesen SKMM (NSP &amp; ASP), Dan Program Keahlian Disahkan Patuh Syariah. Pendapatan Datang Daripada Reload Sebenar.</p>
+            </div>
+            <div>
+              <h3>Kalau Saya Tak Pandai Jual?</h3>
+              <p>Ikut Skrip, Dan Upline Bantu Tutup Dalam Group 3 Orang.</p>
+            </div>
+            <div>
+              <h3>Berapa Lama Nampak Hasil?</h3>
+              <p>Bonus Onboarding Masuk Dari Pendaftaran Pertama. Komisen Reload Bermula Bila Pengguna Anda Reload.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section x-band" id="mula" data-nav="Mula">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">10</span> Langkah Seterusnya</p>
+            <h2>Sedia Mulakan?</h2>
+            <p class="head__sub">Daftar Sebagai Dealer, Atau Tanya Saya Dulu.</p>
+          </div>
+          <div class="links">
+            <a class="btn x-primary" href="https://eastelcore.com/checkouts/daftar/ref/eastelconnect/" data-link="checkout" target="_blank" rel="noopener noreferrer">Mula Jadi Dealer</a>
+            <a class="btn" href="https://wa.me/601176069766?text=Assalamualaikum%2C%20saya%20berminat%20nak%20jadi%20dealer%20Eastel.%20Boleh%20terangkan%3F" data-link="whatsapp" target="_blank" rel="noopener noreferrer">Tanya Saya Di WhatsApp</a>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <div class="x-foot-copy">
+          <p class="x-foot-brand"><span data-config="brand">Eastel Success System</span> · Dealer Sah Eastel</p>
+          <p>ID Eastel <span data-config="dealerId">E-0080588</span> · WhatsApp <span data-config="phoneDisplay">011-7606 9766</span></p>
+          <p class="x-foot-small">Contoh Pengiraan, Bukan Jaminan Pendapatan. Tertakluk Kepada Terma Eastel.</p>
+        </div>
+        <nav aria-label="Kembali ke bahagian" data-auto></nav>
+      </footer>
+    </div>
+    <a class="x-wa-sticky" href="https://wa.me/601176069766?text=Assalamualaikum%2C%20saya%20berminat%20nak%20jadi%20dealer%20Eastel.%20Boleh%20terangkan%3F" data-link="whatsapp" target="_blank" rel="noopener noreferrer">Tanya Saya Di WhatsApp</a>
+    <script>
+      // Dealer lain: tukar nilai di sini sahaja.
+      var CONFIG = {
+        brand: "Eastel Success System",
+        dealerId: "E-0080588",
+        phoneDisplay: "011-7606 9766",
+        whatsappNumber: "601176069766",
+        whatsappMessage: "Assalamualaikum, saya berminat nak jadi dealer Eastel. Boleh terangkan?",
+        links: {
+          checkout: "https://eastelcore.com/checkouts/daftar/ref/eastelconnect/",
+          video: "https://eastelcore.com/video-eastel/ref/eastelconnect/",
+          janaUntung: "https://eastelcore.com/peluang-eastel/ref/eastelconnect/"
+        }
+      };
+      (function () {
+        var P = new URLSearchParams(location.search);
+        var w0 = (P.get("w") || "").replace(/\D/g, "");
+        if (w0.charAt(0) === "0") w0 = "6" + w0;
+        if (!/^601\d{8,9}$/.test(w0)) return;
+        var id = (P.get("id") || "").trim().toUpperCase();
+        if (!/^E-\d{5,8}$/.test(id)) id = "-";
+        var l = w0.slice(1), r = l.slice(3);
+        CONFIG.dealerId = id;
+        CONFIG.whatsappNumber = w0;
+        CONFIG.phoneDisplay = l.slice(0, 3) + "-" + r.slice(0, r.length - 4) + " " + r.slice(-4);
+      })();
+      CONFIG.links.whatsapp =
+        "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(CONFIG.whatsappMessage);
+
+      // Hrefs are hardcoded in the HTML; this only keeps them in sync with CONFIG.
+      try {
+        var linkEls = document.querySelectorAll("[data-link]");
+        for (var i = 0; i < linkEls.length; i++) {
+          var url = CONFIG.links[linkEls[i].getAttribute("data-link")];
+          if (url) linkEls[i].setAttribute("href", url);
+        }
+        var cfgEls = document.querySelectorAll("[data-config]");
+        for (var j = 0; j < cfgEls.length; j++) {
+          var v = CONFIG[cfgEls[j].getAttribute("data-config")];
+          if (v) cfgEls[j].textContent = v;
+        }
+      } catch (e) {}
+
+      // Phones: open the WhatsApp app directly, fall back to wa.me if it does not open.
+      (function () {
+        var ua = navigator.userAgent || "";
+        var isMobile =
+          /Android|iPhone|iPad|iPod/i.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (!isMobile) return;
+        document.addEventListener(
+          "click",
+          function (ev) {
+            var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+            if (!a) return;
+            var href = a.getAttribute("href") || "";
+            if (a.getAttribute("data-link") !== "whatsapp" && href.indexOf("wa.me/") === -1) return;
+            ev.preventDefault();
+            var webUrl = CONFIG.links.whatsapp || href;
+            var appUrl =
+              "whatsapp://send?phone=" + CONFIG.whatsappNumber +
+              "&text=" + encodeURIComponent(CONFIG.whatsappMessage);
+            var timer = setTimeout(function () {
+              if (document.visibilityState === "visible") window.open(webUrl, "_blank");
+            }, 1500);
+            var cancel = function () {
+              if (document.visibilityState === "hidden") clearTimeout(timer);
+            };
+            document.addEventListener("visibilitychange", cancel, { once: true });
+            window.addEventListener("pagehide", function () { clearTimeout(timer); }, { once: true });
+            var w = null;
+            try { w = window.open(appUrl, "_blank"); } catch (e) {}
+            if (!w) {
+              try { window.location.href = appUrl; } catch (e) {}
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <script src="hark.js"></script>
+  </body>
+</html>
