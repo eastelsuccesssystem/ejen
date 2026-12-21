@@ -1,4 +1,4 @@
-/* ESS: kunci link ejen yang disekat. Senarai dalam blocked.json */
+/* ESS: kunci link ejen yang disekat. Senarai dari Google Sheet ESS (dan blocked.json) */
 (function () {
   var P = new URLSearchParams(location.search);
   var root = document.documentElement;
@@ -51,11 +51,18 @@
   if (!w && !id) return;
 
   root.style.visibility = "hidden";
-  var shown = false;
+  var shown = false, done = false;
   function show() { if (!shown) { shown = true; root.style.visibility = "visible"; } }
-  var t = setTimeout(show, 4000);
+  var t = setTimeout(show, 6000);
+  function hit() { if (done) return; done = true; clearTimeout(t); shown = true; lock(); }
 
-  fetch("blocked.json?t=" + Date.now(), { cache: "no-store" })
+  var API = "https://script.google.com/macros/s/AKfycbxA-fx5-gnBwgMobghRuJbg-t53vGcjGmQ0iKnBqVXSxDkFb-wHJgZSotj6SzkHTsfQ/exec";
+  var a = fetch(API + "?w=" + w + "&id=" + encodeURIComponent(id))
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.sekat) hit(); })
+    .catch(function () {});
+
+  var b = fetch("blocked.json?t=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : { sekat: [] }; })
     .then(function (d) {
       var list = (d && d.sekat) || [];
@@ -63,11 +70,10 @@
         var e = list[i] || {};
         var ew = String(e.w || "").replace(/\D/g, "");
         var eid = String(e.id || "").toUpperCase();
-        if ((ew && ew === w) || (eid && eid === id)) {
-          clearTimeout(t); shown = true; lock(); return;
-        }
+        if ((ew && ew === w) || (eid && eid === id)) { hit(); return; }
       }
-      clearTimeout(t); show();
     })
-    .catch(function () { clearTimeout(t); show(); });
+    .catch(function () {});
+
+  Promise.all([a, b]).then(function () { if (!done) { clearTimeout(t); show(); } });
 })();
