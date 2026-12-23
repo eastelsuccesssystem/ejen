@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Panduan Ahli Baru · Eastel Success System</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+<style>
+  :root{
+    --navy:#140326; --deep:#1b0430; --band:#2a0749; --card:#2f0a52; --violet:#660699;
+    --gold:#f2b632; --gold-2:#f7c95a; --ink:#fbf4ee; --muted:#e3c8b7; --line:rgba(242,182,50,.18);
+    --green:#3fbf7f; --r:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--navy);color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:var(--gold)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+  /* Top bar */
+  .top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#1b0430,#140326);box-shadow:0 6px 24px rgba(10,0,20,.4);padding-top:env(safe-area-inset-top,0px)}
+  .top .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+  .brand b{font-size:13px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{flex:none;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);background:var(--gold);padding:4px 9px;border-radius:4px}
+  /* Hero */
+  .hero{margin:18px 0 14px;padding:26px 22px;border-radius:16px;background:linear-gradient(140deg,#660699 0%,#340659 50%,#1b0430 100%);box-shadow:0 18px 48px rgba(10,0,20,.45);position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,182,50,.28),transparent 70%)}
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  h1{font-size:28px;line-height:1.15;margin:8px 0 10px;font-weight:700;letter-spacing:-.01em}
+  .hero p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+  /* Gate */
+  #gate{max-width:440px;margin:40px auto;padding:28px 22px;border-radius:16px;background:var(--band);box-shadow:0 18px 48px rgba(10,0,20,.45);text-align:center}
+  #gate .logos{display:flex;justify-content:center;gap:12px;margin-bottom:16px}
+  #gate .logos img{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid var(--gold)}
+  #gate h1{font-size:24px}
+  #gate p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 18px}
+  #gate input{width:100%;font:inherit;font-size:18px;text-align:center;letter-spacing:.2em;text-transform:uppercase;padding:14px;border:0;border-radius:10px;background:#fff;color:var(--deep)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:rgba(242,182,50,.3)}
+  .btn-gold{background:var(--gold);color:var(--deep)} .btn-gold:hover{background:var(--gold-2)}
+  .btn-violet{background:var(--violet);color:#fff}
+  .btn-ghost{background:transparent;color:var(--muted);text-decoration:underline;min-height:36px;padding:0 6px;font-weight:500}
+  .full{width:100%;margin-top:12px}
+  .err{color:#ff8a8f;font-size:14px;min-height:20px;margin-top:10px}
+  /* Progress */
+  .prog{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:14px 16px;border-radius:var(--r);background:var(--band)}
+  .prog .bar{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-2));transition:width .4s}
+  .prog b{font-size:13px;white-space:nowrap}
+  .note-top{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 12px}
+  /* Steps */
+  .step{margin:0 0 10px;border-radius:var(--r);background:var(--band);box-shadow:0 6px 18px rgba(10,0,20,.3);overflow:hidden}
+  .step>button.head{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:12px;width:100%;padding:16px;cursor:pointer}
+  .num{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:var(--violet);color:#fff}
+  .step.done .num{background:var(--green)}
+  .step.locked .num{background:rgba(255,255,255,.12);color:var(--muted)}
+  .ttl{flex:1;min-width:0}
+  .ttl small{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+  .ttl span{display:block;font-weight:600;font-size:15px;line-height:1.35}
+  .ttl em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+  .chev{flex:none;margin-top:8px;transition:transform .2s;color:var(--muted)}
+  .step.open .chev{transform:rotate(180deg)}
+  .step.locked>button.head{cursor:not-allowed;opacity:.65}
+  .body{display:none;padding:0 16px 18px}
+  .step.open .body{display:block}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 14px}
+  .tabs button{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:var(--muted);cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--gold);color:var(--deep)}
+  .pane{display:none} .pane.on{display:block}
+  .tab-hint{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+  .vid{margin:4px 0 14px}
+  .vid-lbl{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+  .vid-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+  .vid-box iframe,.vid-box video{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid-box.tall{aspect-ratio:9/16;max-width:340px;margin:0 auto}
+  .poster{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .vid-soon{border:1.5px dashed rgba(127,127,127,.45);border-radius:12px;padding:16px;text-align:center;font-size:14px;opacity:.75}
+  .info{padding:12px 14px;border-radius:10px;background:rgba(242,182,50,.1);border-left:3px solid var(--gold);font-size:14px;line-height:1.5;margin:0 0 14px}
+  .warn{background:rgba(255,138,143,.1);border-left-color:#ff8a8f}
+  h4{margin:16px 0 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  ol,ul{margin:0;padding-left:22px} li{margin:0 0 8px;line-height:1.5;font-size:14.5px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .links .btn{min-height:42px;font-size:13.5px;padding:0 14px}
+  .check label{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:10px;background:rgba(255,255,255,.06);margin:0 0 8px;font-size:14.5px;cursor:pointer}
+  .check input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
+  .done-btn{margin-top:16px;width:100%}
+  .step.done .done-btn{background:var(--green);color:#fff}
+  .contact{display:grid;gap:8px;margin:6px 0 0}
+  .contact a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.06);text-decoration:none;color:var(--ink);font-size:14.5px}
+  .contact a b{color:var(--gold);font-size:13px}
+  /* Footer */
+  .final{margin:22px 0 0;padding:26px 22px;border-radius:16px;background:linear-gradient(140deg,#340659,#1b0430);text-align:center}
+  .final h2{margin:6px 0 10px;font-size:22px}
+  .final p{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 10px}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+  .pills span{font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(242,182,50,.12);color:var(--gold)}
+  #congrats{display:none;margin:16px 0 0;padding:16px;border-radius:12px;background:rgba(63,191,127,.15);border:1px solid rgba(63,191,127,.4);text-align:center;font-size:15px;line-height:1.5}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px;line-height:1.6}
+  .upline{margin:0 0 16px;padding:16px;border-radius:14px;background:linear-gradient(140deg,rgba(242,182,50,.14),rgba(255,255,255,.04));border:1px solid rgba(242,182,50,.35)}
+  .upline .eyebrow{margin:0 0 8px}
+  .upline dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 12px;font-size:14.5px}
+  .upline dt{color:var(--muted)} .upline dd{margin:0;font-weight:700}
+  .gate-up{margin:10px 0 0;font-size:13.5px;color:var(--muted)} .gate-up b{color:var(--gold)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand"><img src="logo-eastel.png" alt="Eastel"><img src="logo-ess.png" alt="ESS"><b>Eastel Success System</b></div>
+  <span class="badge">Ahli Baru</span>
+</div></div>
+
+<main class="wrap">
+  <!-- Pintu masuk -->
+  <section id="gate">
+    <div class="logos"><img src="logo-eastel.png" alt="Eastel"><img src="logo-ess.png" alt="Eastel Success System"></div>
+    <div class="eyebrow">Selamat Datang Ahli Baru</div>
+    <h1>Khas untuk Ahli Eastel Success System</h1>
+    <p>Masukkan Kod Akses yang diberikan oleh upline anda untuk membuka panduan ini.</p>
+    <p class="gate-up">Penaja anda: <b data-up="nama">Fikri</b> · <span data-up="id">E-0080588</span></p>
+    <input id="kod" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" placeholder="Kod Akses" aria-label="Kod Akses" />
+    <button class="btn btn-gold full" id="masuk" type="button">Masuk</button>
+    <div class="err" id="gate-err" role="alert"></div>
+  </section>
+
+  <!-- Panduan -->
+  <section id="guide" hidden>
+    <div class="hero">
+      <div class="eyebrow">Panduan Rasmi Ahli Baru</div>
+      <h1>14 STEP Untuk Mula Bersama Eastel</h1>
+      <p>Ikut setiap STEP satu persatu. STEP seterusnya akan terbuka selepas anda tekan "Saya Dah Selesai".</p>
+    </div>
+    <div class="upline">
+      <div class="eyebrow">Penaja / Introducer / Upline Anda</div>
+      <dl><dt>Nama</dt><dd data-up="nama">Fikri</dd><dt>WhatsApp</dt><dd data-up="tel">011-7606 9766</dd><dt>ID Eastel</dt><dd data-up="id">E-0080588</dd></dl>
+      <a class="btn btn-gold full" data-up="wa" href="https://wa.me/601176069766" target="_blank" rel="noopener">WhatsApp Upline Saya</a>
+    </div>
+    <div class="prog"><div class="bar"><i id="bar"></i></div><b id="prog-txt">0 / 14 STEP selesai · 0%</b></div>
+    <p class="note-top" style="text-align:right"><button class="btn btn-ghost" id="reset" type="button">Mula Semula</button></p>
+    <div id="steps"></div>
+    <div id="congrats">Tahniah! Anda dah lengkapkan semua STEP 🎉<br>Selamat berjaya bersama Eastel. Simpan halaman ini untuk rujukan bila-bila masa.</div>
+
+    <div class="final">
+      <div class="eyebrow">Bersama Pasukan Eastel</div>
+      <h2>Terima Kasih &amp; Selamat Berjaya</h2>
+      <div class="pills"><span>Sokongan Pasukan</span><span>Sistem Lengkap</span><span>Rangkaian Berkat</span><span>Perjalanan Jangka Panjang</span></div>
+      <p>Tahniah kerana menyertai Eastel Success System. Lengkapkan setiap langkah dalam panduan ini untuk mula membina rangkaian dan menjana pendapatan bersama Eastel.</p>
+      <p>Perlukan bantuan? Careline Eastel: 011-7033 7777 · WhatsApp 011-6160 1220 · support@eastel.com.my · 8 pagi hingga 10 malam setiap hari.</p>
+    </div>
+    <footer>© 2026 Eastel Success System. Panduan rasmi untuk ahli baru Eastel.<br>Eastel diurus oleh Anchor Communications Sdn. Bhd., berlesen SKMM.</footer>
+  </section>
+</main>
+
+<script>
+(function () {
+  /* ===== TETAPAN: tukar kod akses di sini ===== */
+  var KOD_AKSES = "LIMA";
+  /* ============================================ */
+
+  /* ===== VIDEO: tampal link YouTube atau nama fail mp4 (contoh "video/step2.mp4") ===== */
+  var VIDEO = {
+    2: "step2.mp4",
+    3: "",
+    4: "step4.mp4",
+    5: "",
+    6: "",
+    8: "",
+    9: "",
+    10: "",
+    11: "",
+    12: ""
+  };
+  /* ==================================================================================== */
+
+  /* ===== POSTER: nama fail gambar (contoh "step2-poster.jpg"); kosong = tiada ===== */
+  var POSTER = {
+    2: "step2-poster.jpg"
+  };
+
+  /* ===== PENAJA / UPLINE: dari link (?n=&w=&id=), disimpan dalam telefon ahli ===== */
+  var UPKEY = "ess-panduan-upline";
+  function cleanP(x, max) { return (x || "").replace(/[<>"&]/g, "").trim().slice(0, max); }
+  var UP = (function () {
+    var P = new URLSearchParams(location.search);
+    var w = (P.get("w") || "").replace(/\D/g, "");
+    if (w.charAt(0) === "0") w = "6" + w;
+    if (!/^601\d{8,9}$/.test(w)) w = "";
+    if (w) {
+      var id = cleanP(P.get("id"), 12).toUpperCase();
+      if (!/^E-\d{5,8}$/.test(id)) id = "";
+      var u = { n: cleanP(P.get("n"), 40) || "Upline Anda", w: w, id: id };
+      try { localStorage.setItem(UPKEY, JSON.stringify(u)); } catch (e) {}
+      return u;
+    }
+    try { var sv = JSON.parse(localStorage.getItem(UPKEY)); if (sv && sv.w) return sv; } catch (e) {}
+    return { n: "Fikri", w: "601176069766", id: "E-0080588" };
+  })();
+  function prettyP(p) { var l = p.slice(1), r = l.slice(3); return l.slice(0, 3) + "-" + r.slice(0, r.length - 4) + " " + r.slice(-4); }
+  function waUp(msg) { return "https://wa.me/" + UP.w + (msg ? "?text=" + encodeURIComponent(msg) : ""); }
+  var upId = UP.id ? "<b>" + UP.id + "</b>" : "ID upline anda (bermula E-, tanya upline)";
+  document.querySelectorAll('[data-up="nama"]').forEach(function (e) { e.textContent = UP.n; });
+  document.querySelectorAll('[data-up="tel"]').forEach(function (e) { e.textContent = prettyP(UP.w); });
+  document.querySelectorAll('[data-up="id"]').forEach(function (e) { e.textContent = UP.id || "-"; });
+  document.querySelectorAll('[data-up="wa"]').forEach(function (e) { e.href = waUp("Salam " + UP.n + ", saya ahli baru Eastel. Saya sedang ikut Panduan Ahli Baru."); });
+  /* ================================================================================= */
+
+  function media(v, pdf, nama) {
+    return '<div class="vid"><div class="vid-lbl">▶ Video Panduan ' + nama + '</div><div class="vid-box tall"><video src="' + v + '" controls playsinline preload="none"></video></div></div>' +
+      '<div class="links"><a class="btn btn-violet" href="' + pdf + '" target="_blank" rel="noopener">📄 Buka Manual PDF ' + nama + ' ↗</a></div>';
+  }
+  var APP = {
+    eastelPlay: "https://play.google.com/store/apps/details?id=asia.eastel.app",
+    eastelApple: "https://apps.apple.com/my/app/eastel/id6751613599",
+    mydidPlay: "https://play.google.com/store/apps/details?id=my.mimos.signetclient",
+    mydidApple: "https://apps.apple.com/my/app/mydigital-id/id1435289143"
+  };
+  function L(href, label, cls) { return '<a class="btn ' + (cls || "btn-violet") + '" href="' + href + '" target="_blank" rel="noopener">' + label + ' ↗</a>'; }
+  function ol(a) { return "<ol>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>"; }
+  function ul(a) { return "<ul>" + a.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>"; }
+  var appLinks = '<div class="links">' + L(APP.eastelPlay, "Eastel (Google Play)") + L(APP.eastelApple, "Eastel (App Store)") + L(APP.mydidPlay, "MyDigital ID (Google Play)") + L(APP.mydidApple, "MyDigital ID (App Store)") + "</div>";
+  var jagaPin = "<b>Jaga PIN anda.</b> Jangan kongsi PIN atau kod OTP dengan sesiapa, termasuk upline.";
+
+  var regA = [
+    "Muat turun dan buka app <b>MyDigital ID</b>. Tekan <b>Daftar Online</b>.",
+    "Masukkan alamat e-mel anda, kemudian tekan <b>Seterusnya</b>.",
+    "Semak e-mel dan masukkan kod OTP 6 digit. Tak jumpa? Semak folder Spam / Junk.",
+    "Isi nama penuh dan nombor kad pengenalan <b>tanpa tanda sempang (-)</b>.",
+    "Imbas bahagian hadapan MyKad dalam kotak. Elakkan silau.",
+    "Ambil gambar wajah secara berhadapan di tempat yang terang.",
+    "Cipta kata laluan, minimum 8 aksara.",
+    "Pilih Aktifkan Biometrik atau tekan <b>Selesai</b>. Digital ID anda sudah sedia."
+  ];
+  var regB1 = [
+    "Muat turun dan buka <b>Eastel App</b>. Tekan <b>Activate New SIM Card</b> di bahagian bawah.",
+    "Sediakan kad SIM, MyKad asal, cahaya yang baik dan internet. Tekan <b>Proceed</b>.",
+    "Imbas kod bar kad SIM, atau tekan <b>Manually Enter Code</b> dan isi SIM Serial Number dan PUK (ada pada kad SIM).",
+    "Di <b>Upline Member ID</b>, taip " + upId + " atau imbas QR upline (" + UP.n + "). Semak dan tekan <b>Confirm &amp; Next</b>."
+  ];
+  var regB2 = [
+    "Pilih jenis dokumen (MyKad untuk warganegara). Guna dokumen asal dan jelas. Fotostat, IC berwarna atau rosak <b>tidak diterima</b>.",
+    "Imbas bahagian hadapan MyKad. Semak maklumat dan tekan <b>Save &amp; Next</b>.",
+    "Tekan <b>EKYC</b>, kemudian <b>Ya</b> untuk eVerifikasi melalui MyDigital ID.",
+    "Rapatkan wajah ke kamera dalam bulatan sehingga keluar \"Pengecaman wajah berjaya\". Tekan <b>OK</b>.",
+    "Tandakan persetujuan dan tekan <b>Submit</b>.",
+    "Siap! Paparan <b>Successfully Registered</b> keluar bersama nombor telefon dan Member ID anda."
+  ];
+
+  var STEPS = [
+    { t: "Ambil Gambar Parcel Simkad & Hantar Kepada Upline / Introducer Anda",
+      tabs: [["Manual Panduan", ol([
+        "Ambil gambar parcel simkad Eastel yang anda terima.",
+        "Buka WhatsApp.",
+        "Hantar gambar tu kepada Upline / Introducer anda (<b>" + UP.n + "</b>) dengan mesej <b>\"Saya dah terima simkad Eastel\"</b>.",
+        "Tunggu upline balas untuk bimbingan selanjutnya."]) +
+        '<div class="links"><a class="btn btn-gold" href="' + waUp("Salam " + UP.n + ", saya dah terima simkad Eastel. (Gambar parcel saya lampirkan)") + '" target="_blank" rel="noopener">WhatsApp ' + UP.n + ' ↗</a></div>']] },
+
+    { t: "Download Apps MyDigital ID & Apps Eastel", sub: "Jangan masukkan simkad Eastel lagi pada STEP ini",
+      tabs: [["Manual Panduan", ol([
+        "Download <b>MyDigital ID</b>.",
+        "Download <b>Eastel App</b> (pembangun: Anchor Communications).",
+        "<b>Jangan</b> masukkan simkad Eastel lagi pada STEP ini."]) + appLinks]] },
+
+    { t: "Panduan Untuk Registration", sub: "Imbasan IC / passport dan pengesahan wajah (eKYC)",
+      pre: '<div class="info">Registration guna imbasan IC / passport dan pengesahan wajah (eKYC). Rakyat Malaysia / PR: MyKad, MyPR, MyTentera atau MyKAS. Sediakan kad SIM Eastel, dokumen asal, telefon berinternet dan cahaya yang baik.</div>',
+      tabs: [
+        ["Nombor Baru", media("step3-baru.mp4", "manual-step3-baru.pdf", "Nombor Baru") + "<h4>Bahagian A · Daftar MyDigital ID</h4>" + ol(regA) +
+          "<h4>Bahagian B · Aktifkan SIM di Eastel App</h4>" + ol(regB1.concat(["Pilih <b>Choose a new number</b>, isi 4 digit terakhir pilihan anda dan pilih nombor dari senarai."]).concat(regB2))],
+        ["Kekalkan Nombor Lama", media("step3-kekal.mp4", "manual-step3-kekal.pdf", "Kekal Nombor Lama") + '<div class="info">Pilih "Port In" semasa registration. Jelaskan bil tertunggak dengan telco lama dulu. Nombor lama dipindahkan ke Eastel dalam kira-kira 2 hari bekerja.</div>' +
+          "<h4>Bahagian A · Daftar MyDigital ID</h4>" + ol(regA) +
+          "<h4>Bahagian B · Daftar SIM di Eastel App</h4>" + ol(regB1.concat(["Pilih <b>Switch my current number to Eastel</b>. Masukkan nombor sedia ada dan telco lama, tekan <b>Next</b>."]).concat(regB2)) +
+          "<h4>Bahagian C · Pengesahan Port-In (SMS)</h4>" + ol([
+            "Tunggu SMS daripada telco lama dalam tempoh 12 jam. Teruskan guna SIM lama dulu.",
+            "Balas SMS tu <b>dalam masa 2 jam</b> ikut format yang diberi (contoh: PortOut Y).",
+            "Tunggu talian lama dinyahaktifkan dalam tempoh 48 jam, kemudian masukkan SIM Eastel.",
+            "Siap! Nombor lama anda kini aktif dengan Eastel."])],
+        ["Passport (Warga Asing)", media("step3-passport.mp4", "manual-step3-passport.pdf", "Passport") + '<div class="info">Assisted Registration: upline login App Eastel sendiri dan daftarkan pelanggan. Sediakan simkad baru, passport asal (e-passport untuk NFC), telefon ada NFC dan internet. Pelanggan mesti ada bersama untuk imbasan wajah.</div>' + ol([
+            "Upline login App Eastel, tekan <b>ADD</b> di menu bawah.",
+            "Tandakan kotak persetujuan dan tekan <b>PROCEED</b>.",
+            "Imbas kod bar simkad, atau pilih <b>Manually Enter Code</b>.",
+            "Di <b>Referral ID</b>, taip " + upId + " atau imbas QR upline. Tekan <b>CONFIRM &amp; NEXT</b>.",
+            "Pilih <b>Choose a new number</b>, isi 4 digit pilihan dan pilih nombor. Tekan <b>CONFIRM &amp; NEXT</b>.",
+            "Di bahagian Non-Malaysian, pilih <b>Passport</b>.",
+            "Tekan <b>USE E-PASSPORT</b>, kemudian <b>MOBILE NFC</b>.",
+            "Tandakan persetujuan dan tekan <b>Continue</b>.",
+            "Ambil gambar passport. Elak silau, baris bawah (MRZ) mesti jelas.",
+            "Semak maklumat yang diekstrak dan tekan <b>Confirm</b>.",
+            "Letak passport rapat di belakang telefon sehingga bacaan NFC selesai.",
+            "Tekan <b>SUBMIT &amp; PROCEED TO FACE SCAN</b>.",
+            "Tandakan terma, tekan <b>Continue</b> dan lengkapkan imbasan wajah pelanggan.",
+            "Semak maklumat pelanggan dan tekan <b>SAVE &amp; NEXT</b>.",
+            "Ada pas pekerjaan (Employment Pass, I-KAD, RP-T)? Muat naik. Tak berkenaan? Tekan <b>SKIP</b>.",
+            "Jika SKIP, pelanggan diberi <b>Tourist SIM</b> sah maksimum 90 hari dari tarikh aktif. Tekan <b>PROCEED</b>.",
+            "Tandakan perakuan dan tekan <b>SUBMIT</b>.",
+            "Siap! Paparan <b>Successfully Registered</b> keluar."]) +
+          "<h4>Tips</h4>" + ul([
+            "Imbasan NFC gagal? Hidupkan NFC, tanggalkan casing tebal, jangan gerakkan passport.",
+            "Semak ID upline sebelum tekan CONFIRM &amp; NEXT supaya pelanggan masuk rangkaian yang betul.",
+            "Jangan simpan atau kongsi gambar passport pelanggan di luar app."])]
+      ] },
+
+    { t: "Panduan First Time Login Apps Eastel", sub: "Masukkan simkad baru Eastel sekarang",
+      tabs: [["Manual Panduan", '<div class="links"><a class="btn btn-violet" href="manual-step4.pdf" target="_blank" rel="noopener">📄 Buka Manual PDF First Time Login ↗</a></div>' + ol([
+        "Masukkan simkad Eastel dalam telefon. Pastikan ada internet dan boleh terima SMS.",
+        "Buka Eastel App dan tekan <b>START EXPLORING</b>.",
+        "Di skrin log masuk, tekan <b>FIRST TIME LOGIN?</b> (bukan LOGIN).",
+        "Masukkan nombor Eastel anda dan tekan <b>SEND OTP</b>.",
+        "SMS daripada <b>22000</b> akan masuk dengan kod 6 digit. Kod sah 5 minit sahaja.",
+        "Masukkan kod dan tekan <b>VERIFY &amp; SET PIN</b>.",
+        "Reka PIN 6 digit, ulang di Confirm PIN dan tekan <b>CONFIRM</b>. PIN ini untuk login dan semua transaksi.",
+        "Tekan <b>Back to Sign-in</b>.",
+        "Isi User ID Number dengan nombor IC tanpa sempang (atau nombor passport), masukkan PIN dan tekan <b>LOGIN</b>.",
+        "Di skrin Home, tekan <b>ACTIVATE NOW</b>, isi maklumat bank dan aktifkan <b>Eastel Wallet</b>. Insentif dibayar ke wallet ini."]) +
+        "<h4>Tips</h4>" + ul([
+          "OTP tak sampai? Pastikan simkad dalam telefon dan ada liputan, kemudian tekan Resend Code.",
+          "Lupa PIN? Tekan Forgot PIN? di skrin log masuk.",
+          "Elak PIN mudah diteka seperti 123456.", jagaPin])]] },
+
+    { t: "Panduan Reload Duit Ke Airtime Balance", sub: "Buat sebelum beli pelan",
+      tabs: [["Manual Panduan", ol([
+        "Buka Eastel App. Jika keluar Set Up Biometrics, tekan <b>SKIP FOR NOW</b> atau SET UP NOW.",
+        "Di Quick Actions, tekan <b>Reload</b>.",
+        "Taip jumlah di Amount (RM), contoh RM35. Minimum RM5. Boleh juga pilih RM5, RM10, RM20, RM50, RM100 atau RM200.",
+        "Tekan <b>NEXT</b>.",
+        "Pilih kaedah bayaran: Debit / Credit Card, Online Banking (FPX) atau Other E-wallets.",
+        "Semak Total Amount to Pay dan tekan <b>PROCEED PAY</b>.",
+        "Masukkan Transaction PIN 6 digit, tekan <b>PROCEED</b> dan ikut arahan bayaran.",
+        "Kembali ke Home dan semak baki di <b>Airtime Balance</b>."]) +
+        "<h4>Tips</h4>" + ul([
+          "Untuk beli EZ35, baki Airtime perlu sekurang-kurangnya RM35.",
+          "Baki Eastel Wallet tak cukup? Bayar guna kad, FPX atau e-wallet.", jagaPin])]] },
+
+    { t: "Panduan Beli Pelan Internet & Call", sub: "Pelan EZ35 · RM35",
+      pre: '<div class="info"><b>Pelan EZ35 (RM35, 30 hari):</b> 200GB internet laju + 100GB hotspot, panggilan tanpa had (dasar penggunaan saksama 1000 minit), 10 SMS. Data tak habis guna dibawa ke bulan depan bila auto-renew.</div>',
+      tabs: [["Manual Panduan", ol([
+        "Buka Eastel App. Langkau skrin biometrik jika keluar.",
+        "Di Quick Actions, tekan <b>Plan Details</b>.",
+        "Di halaman My Plan, skrol ke bawah dan tekan <b>BROWSE PLANS</b>.",
+        "Pastikan tab <b>Monthly Plans</b> dipilih. Tekan <b>5G EZ35 (RM35.00)</b>.",
+        "Semak butiran pelan. Hidupkan <b>Auto-renew plan</b> (disyorkan), kemudian tekan <b>BUY NOW</b>.",
+        "Pastikan Total Amount RM35.00 dan kaedah bayaran ialah <b>Airtime Balance</b>.",
+        "Tekan <b>SUBSCRIBE NOW</b>."]) +
+        "<h4>Tips</h4>" + ul([
+          "Baki airtime tak cukup? Reload dulu (STEP 5).",
+          "Pastikan pilih 5G EZ35 RM35.00. Jangan tersalah tekan EZ50, EZ68 atau EZ98.",
+          "Lepas bayar, buka semula Plan Details dan semak tarikh luput dah dikemas kini.", jagaPin])]] },
+
+    { t: "Simpan Dalam Nota Phone Masing-Masing",
+      tabs: [
+        ["Senarai Semak", '<div class="check">' +
+          '<label><input type="checkbox">Nombor telefon Eastel anda</label>' +
+          '<label><input type="checkbox">PIN login App Eastel</label>' +
+          '<label><input type="checkbox">Nombor ID Eastel anda (bermula E-)</label></div>' +
+          '<div class="info warn">Jangan kongsi PIN anda dengan sesiapa.</div>'],
+        ["3 Perkara Wajib Ingat", ol([
+          "<b>Simpan dalam Notes phone:</b> nombor telefon dan PIN untuk login App Eastel.",
+          "<b>Tahu nombor ID Eastel sendiri:</b> simpan sekali dengan nombor telefon dan PIN.",
+          "<b>Reload sebelum hujung bulan</b> supaya komisen anda tidak terjejas."])]
+      ] },
+
+    { t: "Dapatkan Referral ID Eastel & QR Anda Sendiri",
+      tabs: [["Manual Panduan", ol([
+        "Buka Eastel App. Di Home, tekan ikon menu tiga garis di kiri atas.",
+        "Di bawah kad profil, tekan ikon <b>INVITE</b>.",
+        "Nombor di bawah <b>REFERRAL ID</b> ialah ID Eastel anda (bermula E-). Ia sama dengan Member ID di profil.",
+        "Kod di <b>REFERRAL QR CODE</b> ialah QR Eastel anda.",
+        "Kongsi Referral ID atau QR dengan ahli baru semasa mereka daftar. Ambil screenshot halaman Invite untuk dihantar."]) +
+        "<h4>Tips</h4>" + ul(["Jalan pintas: Menu (3 garis) &gt; Invite.", "Kongsi ID dan QR sahaja. Jangan kongsi PIN atau OTP."])]] },
+
+    { t: "Dapatkan Kelayakan Carry Forward Data", sub: "Maksimum carry forward hanya 1 bulan",
+      tabs: [["Manual Panduan", ol([
+        "Data dibawa ke hadapan hanya jika pelan bulanan berjaya auto-renew <b>sebelum due date</b>.",
+        "Semak tarikh expiry pelan di App Eastel. Itulah due date anda.",
+        "Pastikan Airtime Balance cukup. Reload sebelum due date.",
+        "Kalau reload lepas due date: kena beli pelan baru, baki data <b>tidak</b> dibawa, kembali ke kuota asal.",
+        "Semak auto-renew: My Plan &gt; Plan Details. Butang auto-renew warna ungu bermaksud dah set."])]] },
+
+    { t: "Kelayakan Insentif Setiap Bulan",
+      pre: '<div class="info"><b>Kadar insentif reload:</b> Level 1 13% · Level 2 3% · Level 3 8% (jumlah 24%).</div>',
+      tabs: [["Syarat Utama", ol([
+        "Penuhi <b>Minimum Monthly Personal Reload (MMPR)</b> dalam bulan kalendar yang sama, sekali reload atau terkumpul: Elite Member RM35 · Ambassador RM60 · Senior Ambassador RM80.",
+        "Status akaun anda mesti <b>ACTIVE</b>.",
+        "<b>Eastel Wallet</b> mesti diaktifkan (STEP 4). Selagi belum aktif, insentif dibawa ke hadapan.",
+        "Bayaran insentif untuk umur 18 tahun ke atas.",
+        "Insentif dibayar ke Eastel Wallet pada <b>18 hari bulan berikutnya</b>. Caj proses RM2 setiap bayaran.",
+        "Minimum bayaran <b>RM30</b>. Kurang dari itu, ia terkumpul sehingga cukup RM30."]) +
+        '<p class="note-top" style="margin-top:12px">Rujukan: Memo Eastel EASTEL-ET-OM-001 (Reload Incentive, 1 Mac 2026). Tertakluk kepada terma Eastel.</p>']] },
+
+    { t: "Lihat Insentif Yang Diterima Setiap Hari",
+      tabs: [["Manual Panduan", ol([
+        "Buka Eastel App dan tekan tab <b>INCENTIVE</b> di menu bawah.",
+        "Lihat <b>Network Size</b> dan <b>Monthly Incentive</b> anda.",
+        "Di <b>Monthly Incentive Breakdown (This Month)</b>, semak <b>Daily Registration &amp; Earnings</b> mengikut Level 1, 2 dan 3.",
+        "Semak <b>Payout Missions</b>: Minimum Monthly Personal Volume dan Group Volume.",
+        "Untuk butiran aktiviti ahli, buka <b>Eastel User Portal</b> (STEP 12)."])]] },
+
+    { t: "Lihat Ahli Di Bawah Rangkaian Anda", sub: "App Eastel & Eastel User Portal",
+      tabs: [["Manual Panduan", ol([
+        "Buka App Eastel dan tekan tab <b>INCENTIVE</b>.",
+        "Skrol ke bawah dan tekan pautan <b>Eastel User Portal</b> (subscriber.eastel.com.my).",
+        "Di Login ID, masukkan nombor IC tanpa sempang.",
+        "Masukkan PIN. Tunggu sehingga keluar <b>Success</b>, kemudian tekan <b>Sign In</b>.",
+        "Di dashboard, tekan ikon menu di kiri atas dan pilih <b>Genealogy Tree</b>.",
+        "Halaman My Network keluar. Skrol ke bahagian <b>Downline Hierarchy</b>.",
+        "Tekan anak panah di tepi nama ahli untuk lihat rangkaian di bawahnya."]) +
+        "<h4>Tips</h4>" + ul([
+          "Tak nampak Success? Tunggu pengesahan selesai dan pastikan internet stabil.",
+          "Guna kotak Search downlines untuk cari ahli dengan cepat.",
+          "Jangan kongsi screenshot senarai ahli yang ada nama dan nombor telefon tanpa blur."])]] },
+
+    { t: "Hubungi Eastel Careline Jika Ada Masalah Perkhidmatan",
+      tabs: [["Hubungi", '<div class="contact">' +
+        '<a href="tel:+601170337777"><span>Hotline · 011-7033 7777</span><b>Call</b></a>' +
+        '<a href="https://wa.me/601161601220" target="_blank" rel="noopener"><span>WhatsApp Support · 011-6160 1220</span><b>WhatsApp</b></a>' +
+        '<a href="mailto:support@eastel.com.my"><span>support@eastel.com.my</span><b>Email</b></a></div>' +
+        "<h4>Maklumat</h4>" + ul([
+          "Waktu operasi: Isnin hingga Ahad, 8 pagi hingga 10 malam.",
+          "Pejabat Operasi: Lot L1-10, Level 1, INC Mall, KL Eco City, 59200 Kuala Lumpur.",
+          "Laman web rasmi: <a href=\"https://www.eastel.com.my\" target=\"_blank\" rel=\"noopener\">www.eastel.com.my</a>",
+          "Tip: sediakan nombor telefon Eastel dan screenshot masalah sebelum hubungi."])]] },
+
+    { t: "Jana Link Landing Page Anda Untuk Prospek",
+      tabs: [["Jana Link", '<p class="note-top">Tekan butang di bawah. Isi Nama, Nombor WhatsApp dan ID Eastel anda, kemudian tekan <b>Jana Link Saya</b>. Link itu milik anda: kongsi dengan prospek. Pelanggan yang tekan butang di page anda akan WhatsApp terus ke nombor anda.</p>' +
+        '<div class="info warn">Jangan kongsi link butang ini kepada prospek. Kongsi hanya link yang anda jana sendiri.</div>' +
+        '<div class="links">' + L("jana.html", "Jana Link Saya", "btn-gold") + "</div>"]] }
+  ];
+
+  var CK = (function () {
+    var c = (new URLSearchParams(location.search).get("c") || "").replace(/\D/g, "").slice(0, 15);
+    try { if (c) localStorage.setItem("ess-panduan-klien", c); else c = localStorage.getItem("ess-panduan-klien") || ""; } catch (e) {}
+    return c;
+  })();
+  var KEY = "ess-panduan-v1" + (CK ? "-" + CK : ""), GATE = "ess-panduan-akses";
+  var $ = function (id) { return document.getElementById(id); };
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  function ytId(u) {
+    var m = u.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  }
+  function vid(n) {
+    if (!(n in VIDEO)) return "";
+    var u = (VIDEO[n] || "").trim(), inner;
+    if (!u) return "";
+    if (ytId(u)) inner = '<div class="vid-box"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId(u) + '?rel=0&playsinline=1" title="Video STEP ' + n + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    else inner = '<div class="vid-box tall"><video src="' + u + '" controls playsinline preload="none"></video></div>';
+    return '<div class="vid"><div class="vid-lbl">▶ Tonton Video Panduan</div>' + inner + "</div>";
+  }
+  function pos(n) {
+    var p = (POSTER[n] || "").trim();
+    if (!p) return "";
+    return '<div class="vid"><div class="vid-lbl">🖼 Poster Ringkas (tekan untuk besarkan)</div><a href="' + p + '" target="_blank" rel="noopener"><img class="poster" src="' + p + '" alt="Poster STEP ' + n + '" loading="lazy"></a></div>';
+  }
+  var done = load();
+  var chev = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+
+  function render() {
+    var h = "";
+    STEPS.forEach(function (s, i) {
+      var n = i + 1, isDone = done.indexOf(n) > -1, locked = n > 1 && done.indexOf(n - 1) < 0 && !isDone;
+      var tabs = "", panes = "", list = s.tabs.slice(), v = vid(n), pp = pos(n), tutup = !!(v || pp);
+      if (pp) list.push(["🖼 Gambar", pp]);
+      if (v) list.push(["▶ Video", v]);
+      list.forEach(function (t, j) {
+        var on = !tutup && j === 0;
+        if (list.length > 1) tabs += '<button type="button" role="tab" aria-selected="' + on + '" data-s="' + n + '" data-t="' + j + '"' + (tutup ? ' data-tutup="1"' : "") + '>' + t[0] + "</button>";
+        panes += '<div class="pane' + (on ? " on" : "") + '" id="p' + n + "-" + j + '">' + t[1] + "</div>";
+      });
+      if (tutup) tabs = '<p class="tab-hint">👇 Tekan tab di bawah untuk lihat panduan</p>' + '<div class="tabs" role="tablist">' + tabs + "</div>";
+      else if (tabs) tabs = '<div class="tabs" role="tablist">' + tabs + "</div>";
+      h += '<article class="step' + (isDone ? " done" : "") + (locked ? " locked" : "") + '" id="s' + n + '">' +
+        '<button class="head" type="button" data-open="' + n + '" aria-expanded="false"><span class="num">' + (isDone ? "✓" : n) + '</span><span class="ttl"><small>STEP ' + n + "</small><span>" + s.t + "</span>" +
+        (locked ? "<em>🔒 Selesaikan STEP sebelum ini dahulu</em>" : s.sub ? "<em>" + s.sub + "</em>" : "") + "</span>" + chev + "</button>" +
+        '<div class="body">' + (s.pre || "") + tabs + panes +
+        '<button type="button" class="btn btn-gold done-btn" data-done="' + n + '">' + (isDone ? "✓ STEP " + n + " Selesai" : "✓ Saya Dah Selesai STEP " + n) + "</button></div></article>";
+    });
+    $("steps").innerHTML = h;
+    var pct = Math.round(done.length / STEPS.length * 100);
+    $("bar").style.width = pct + "%";
+    $("prog-txt").textContent = done.length + " / " + STEPS.length + " STEP selesai · " + pct + "%";
+    $("congrats").style.display = done.length === STEPS.length ? "block" : "none";
+  }
+
+  function openStep(n, scroll) {
+    var el = $("s" + n); if (!el || el.classList.contains("locked")) return;
+    var isOpen = el.classList.toggle("open");
+    el.querySelector(".head").setAttribute("aria-expanded", isOpen);
+    if (isOpen && scroll) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.open) openStep(+b.dataset.open);
+    else if (b.dataset.t !== undefined && b.dataset.s) {
+      var s = b.dataset.s, tutupSemula = b.dataset.tutup && b.getAttribute("aria-selected") === "true";
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-selected", !tutupSemula && x === b); });
+      $("s" + s).querySelectorAll(".pane").forEach(function (p, j) { p.classList.toggle("on", !tutupSemula && j === +b.dataset.t); });
+      $("s" + s).querySelectorAll("video").forEach(function (vd) { if (!vd.closest(".pane.on")) vd.pause(); });
+    } else if (b.dataset.done) {
+      var n = +b.dataset.done;
+      if (done.indexOf(n) < 0) { done.push(n); save(done); }
+      render();
+      if (n < STEPS.length) openStep(n + 1, true);
+      else $("congrats").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+  $("reset").addEventListener("click", function () {
+    if (!confirm("Mula semula semua STEP?")) return;
+    done = []; save(done); render(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  function unlock() { $("gate").hidden = true; $("guide").hidden = false; render(); if (!done.length) openStep(1); }
+  function tryCode() {
+    var v = ($("kod").value || "").trim().toUpperCase();
+    if (v === KOD_AKSES.toUpperCase()) { try { localStorage.setItem(GATE, "1"); } catch (e) {} $("gate-err").textContent = ""; unlock(); }
+    else $("gate-err").textContent = "Kod akses tidak betul. Sila semak dengan upline anda.";
+  }
+  $("masuk").addEventListener("click", tryCode);
+  $("kod").addEventListener("keydown", function (e) { if (e.key === "Enter") tryCode(); });
+  try { if (localStorage.getItem(GATE) === "1") unlock(); } catch (e) {}
+})();
+</script>
+</body>
+</html>
