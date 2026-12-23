@@ -73,12 +73,14 @@
       fetch(API + "?action=add&n=" + encodeURIComponent(n) + "&w=" + w + "&id=" + encodeURIComponent(id))
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          if (d && d.dup) { $("err").textContent = "Nombor WhatsApp ini dah ada link. 1 nombor hanya boleh jana 1 link. Hubungi Team Leader Fikri, 011-7606 9766."; return; }
           if (!d || !d.ok) throw new Error("x");
+          if (d.reused && d.link) url = d.link;
           $("link").textContent = url;
           $("buka").href = url;
           var note = "";
           if (String(d.status).toLowerCase() === "sekat") note = "Link anda sedang disekat. Sila hubungi Team Leader Fikri, 011-7606 9766.";
-          else if (d.reused) note = "Butiran ni dah pernah didaftar, link lama anda digunakan semula.";
+          else if (d.reused) note = "Nombor ni dah pernah jana link. Ini link asal anda (1 nombor, 1 link).";
           $("nota").textContent = note;
           $("hasil").style.display = "block";
         })
