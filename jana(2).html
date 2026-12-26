@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jana Link Ejen Eastel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+<style>
+  body { margin: 0; font-family: "Inter", sans-serif; background: #F6F1FD; color: #2A1147; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 32px 20px 60px; }
+  .logos { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+  .logos img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; color: #4A148C; }
+  p.sub { margin: 0 0 24px; color: #5E4C7A; }
+  .card { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 8px 28px rgb(106 31 184 / 0.12); }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 12px 14px; border: 0; border-radius: 12px; background: #EFE6FB; color: #2A1147; }
+  .hint { font-size: 12px; color: #5E4C7A; margin-top: 4px; }
+  button, .btn { display: block; width: 100%; box-sizing: border-box; margin-top: 18px; padding: 14px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; font-size: 16px; text-align: center; text-decoration: none; cursor: pointer; background: #6A1FB8; color: #fff; }
+  .btn.alt { background: #FFC928; color: #4A148C; }
+  .err { color: #B3261E; font-size: 14px; margin-top: 10px; min-height: 1em; }
+  #hasil { display: none; margin-top: 20px; }
+  #link { word-break: break-all; font-size: 14px; background: #EFE6FB; padding: 12px; border-radius: 12px; }
+  .jantina { display: flex; gap: 10px; }
+  .jantina label { flex: 1; margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; background: #EFE6FB; cursor: pointer; font-weight: 600; }
+  .jantina input { width: auto; padding: 0; accent-color: #6A1FB8; }
+  .jantina label:has(input:checked) { background: #6A1FB8; color: #fff; }
+  .foto { display: flex; align-items: center; gap: 14px; }
+  .foto img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #1b0430; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #7B35CC; flex: none; }
+  .foto .pilih { margin: 0; width: auto; padding: 10px 16px; background: #EFE6FB; color: #4A148C; font-size: 14px; }
+  .foto .buang { margin: 6px 0 0; width: auto; padding: 0; background: none; color: #B3261E; font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logos"><img src="logo-eastel.png" alt="" /><img src="logo-ess.png" alt="" /></div>
+  <h1>Jana Link Page Anda</h1>
+  <p class="sub">Isi butiran anda. Pelanggan yang tekan butang di page akan WhatsApp terus ke nombor anda.</p>
+  <div class="card">
+    <label for="n">Nama</label>
+    <input id="n" maxlength="40" placeholder="Contoh: Aina" autocomplete="name" />
+    <label for="w">Nombor WhatsApp</label>
+    <input id="w" inputmode="tel" placeholder="Contoh: 0123456789" autocomplete="tel" />
+    <label for="id">ID Eastel</label>
+    <input id="id" placeholder="Contoh: E-0123456" autocapitalize="characters" />
+    <div class="hint">ID ini masuk dalam mesej WhatsApp pelanggan.</div>
+    <label>Jantina</label>
+    <div class="jantina">
+      <label><input type="radio" name="g" value="l" checked /> Lelaki</label>
+      <label><input type="radio" name="g" value="p" /> Perempuan</label>
+    </div>
+    <div id="fotoBox">
+      <label>Gambar Profil (pilihan)</label>
+      <div class="foto">
+        <img id="pv" src="ess-avatar-l.webp" alt="" />
+        <div>
+          <button type="button" class="pilih" id="pilih">Pilih Gambar</button>
+          <button type="button" class="buang" id="buang">Buang gambar</button>
+        </div>
+      </div>
+      <input type="file" id="fail" accept="image/*" hidden />
+      <div class="hint">Tak letak gambar? Page guna gambar default ikut jantina.</div>
+    </div>
+    <button id="go" type="button">Jana Link Saya</button>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="card" id="hasil">
+    <label>Link Page Anda</label>
+    <div id="link"></div>
+    <button id="salin" type="button">Salin Link</button>
+    <div class="hint" id="nota"></div>
+    <a class="btn alt" id="buka" href="#" target="_blank" rel="noopener">Buka Page Saya</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var base = location.href.replace(/jana\.html.*$/, "").replace(/[?#].*$/, "");
+    function $(i) { return document.getElementById(i); }
+    var API = "https://script.google.com/macros/s/AKfycbxA-fx5-gnBwgMobghRuJbg-t53vGcjGmQ0iKnBqVXSxDkFb-wHJgZSotj6SzkHTsfQ/exec";
+    var PENDEK = "https://script.google.com/macros/s/AKfycbzM7OoSEggXuazWn6m6PX0Y08fn2da41Ei5oL6PICgMHadF7KMv28M80tYZuxVroIXH/exec";
+    var FOTO = "https://script.google.com/macros/s/AKfycbyXx0AECaFEwuqPPLZRy5tRAOcenT_WyGAWFQhgVHjTG1dyrRPgscbZ8be_m_35G9GA/exec"; // URL /exec Apps Script "Foto Ejen ESS" (kosong = upload gambar disembunyikan)
+    var busy = false, gambar = "";
+    if (!FOTO) $("fotoBox").style.display = "none";
+    function jantina() { var r = document.querySelector('input[name="g"]:checked'); return r ? r.value : "l"; }
+    function lalai() { return "ess-avatar-" + jantina() + ".webp"; }
+    [].forEach.call(document.querySelectorAll('input[name="g"]'), function (r) { r.addEventListener("change", function () { if (!gambar) $("pv").src = lalai(); }); });
+    $("pilih").addEventListener("click", function () { $("fail").click(); });
+    $("buang").addEventListener("click", function () { gambar = ""; $("pv").src = lalai(); $("buang").style.display = "none"; $("fail").value = ""; });
+    $("fail").addEventListener("change", function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      var img = new Image(), u = URL.createObjectURL(f);
+      img.onload = function () {
+        var S = 256, c = document.createElement("canvas"); c.width = c.height = S;
+        var k = Math.min(img.width, img.height), x = (img.width - k) / 2, y = (img.height - k) / 2;
+        c.getContext("2d").drawImage(img, x, y, k, k, 0, 0, S, S);
+        gambar = c.toDataURL("image/jpeg", 0.82);
+        $("pv").src = gambar; $("buang").style.display = "block"; URL.revokeObjectURL(u);
+      };
+      img.onerror = function () { $("err").textContent = "Gambar tak dapat dibaca. Cuba gambar lain."; };
+      img.src = u;
+    });
+    function setParam(u, k, v) {
+      u = u.replace(new RegExp("([?&])" + k + "=[^&]*&?"), "$1").replace(/[?&]$/, "");
+      return v ? u + (u.indexOf("?") < 0 ? "?" : "&") + k + "=" + encodeURIComponent(v) : u;
+    }
+    $("go").addEventListener("click", function () {
+      if (busy) return;
+      var n = $("n").value.replace(/[<>"]/g, "").trim();
+      var w = $("w").value.replace(/\D/g, "");
+      if (w.charAt(0) === "0") w = "6" + w;
+      var id = $("id").value.trim().toUpperCase().replace(/\s/g, "");
+      if (/^E\d/.test(id)) id = "E-" + id.slice(1);
+      var err = "";
+      if (!n) err = "Isi nama anda.";
+      else if (!/^601\d{8,9}$/.test(w)) err = "Nombor WhatsApp tak betul. Contoh: 0123456789";
+      else if (!/^E-\d{5,8}$/.test(id)) err = "ID Eastel tak betul. Contoh: E-0123456";
+      $("err").textContent = err;
+      $("hasil").style.display = "none";
+      if (err) return;
+      busy = true; $("go").textContent = "Sedang jana link...";
+      var url = base + "?n=" + encodeURIComponent(n) + "&w=" + w + "&id=" + encodeURIComponent(id);
+      var g = jantina(), fid = "";
+      var naik = (FOTO && gambar)
+        ? ($("go").textContent = "Sedang muat naik gambar...",
+           fetch(FOTO, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ w: w, img: gambar }) })
+             .then(function (r) { return r.json(); }).then(function (p) { if (p && p.ok) fid = p.f; }).catch(function () {}))
+        : Promise.resolve();
+      naik.then(function () { $("go").textContent = "Sedang jana link..."; return fetch(API + "?action=add&n=" + encodeURIComponent(n) + "&w=" + w + "&id=" + encodeURIComponent(id))
+        ; })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d && d.dup) { $("err").textContent = "Nombor WhatsApp ini dah ada link. 1 nombor hanya boleh jana 1 link. Hubungi Team Leader Fikri, 011-7606 9766."; return; }
+          if (!d || !d.ok) throw new Error("x");
+          if (d.reused && d.link) url = d.link;
+          url = setParam(setParam(url, "g", g), "f", fid);
+          var note = "";
+          if (String(d.status).toLowerCase() === "sekat") note = "Link anda sedang disekat. Sila hubungi Team Leader Fikri, 011-7606 9766.";
+          else if (d.reused) note = "Nombor ni dah pernah jana link. Ini link asal anda (1 nombor, 1 link).";
+          var idLink = (url.match(/[?&]id=([^&]+)/) || [])[1];
+          idLink = decodeURIComponent(idLink || id).replace(/[^A-Za-z0-9]/g, "");
+          $("go").textContent = "Sedang buat link pendek...";
+          return fetch(PENDEK + "?action=pendek&url=" + encodeURIComponent(url) + "&alias=" + encodeURIComponent("eastelsuccesssystem-" + idLink))
+            .then(function (r) { return r.json(); })
+            .catch(function () { return null; })
+            .then(function (p) {
+              var pendek = p && p.ok && p.link ? p.link : "";
+              $("link").textContent = pendek || url;
+              $("buka").href = pendek || url;
+              $("nota").textContent = note;
+              $("hasil").style.display = "block";
+            });
+        })
+        .catch(function () { $("err").textContent = "Tak dapat sambung. Semak internet dan tekan Jana Link Saya semula."; })
+        .then(function () { busy = false; $("go").textContent = "Jana Link Saya"; });
+    });
+    $("salin").addEventListener("click", function () {
+      var t = $("link").textContent;
+      function done() { $("salin").textContent = "Dah Disalin"; setTimeout(function () { $("salin").textContent = "Salin Link"; }, 2000); }
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+      function fallback() { var r = document.createRange(); r.selectNodeContents($("link")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); done(); } catch (e) {} }
+    });
+  })();
+</script>
+</body>
+</html>
