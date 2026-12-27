@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<meta name="ess-page-ver" content="d4" />
+<title>Dashboard Prestasi Pemilik Page · ESS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", sans-serif; background: #F6F1FD; color: #2A1147; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 24px 16px 60px; }
+  .logos { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .logos img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #fff; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 0 0 4px; color: #4A148C; }
+  .sub { margin: 0 0 18px; color: #5E4C7A; font-size: 14px; }
+  .card { background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 8px 28px rgb(106 31 184 / 0.12); margin-bottom: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 12px; color: #4A148C; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
+  input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 0; border-radius: 12px; background: #EFE6FB; color: #2A1147; }
+  button, .btn { display: block; width: 100%; margin-top: 14px; padding: 13px; border: 0; border-radius: 999px; font: inherit; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; background: #6A1FB8; color: #fff; }
+  .btn.alt { background: #FFC928; color: #4A148C; }
+  .err { color: #B3261E; font-size: 14px; margin-top: 10px; min-height: 1em; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 520px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .kpi { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 6px 20px rgb(106 31 184 / 0.10); }
+  .kpi .i { font-size: 20px; }
+  .kpi .n { font-size: 28px; font-weight: 800; color: #4A148C; line-height: 1.1; margin: 4px 0 2px; }
+  .kpi .l { font-size: 12.5px; color: #5E4C7A; font-weight: 600; }
+  .kpi .v { font-size: 11.5px; margin-top: 4px; font-weight: 600; }
+  .naik { color: #1E8E3E; } .turun { color: #B3261E; } .sama { color: #8A7AA3; }
+  .bar { margin: 10px 0; }
+  .bar .t { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; }
+  .bar .b { height: 12px; border-radius: 999px; background: #EFE6FB; overflow: hidden; }
+  .bar .b i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6A1FB8, #9B5DE5); width: 0; transition: width .8s ease; }
+  .bar.gold .b i { background: linear-gradient(90deg, #F2B632, #FFC928); }
+  .tip { background: linear-gradient(140deg, #FFF6D9, #F3EAFF); border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.5; }
+  .ahli { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid #EFE6FB; }
+  .ahli:first-child { border-top: 0; }
+  .ahli .x { flex: 1; min-width: 0; }
+  .ahli b { display: block; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ahli small { display: block; font-size: 12px; color: #5E4C7A; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin-left: 4px; vertical-align: middle; }
+  .tag.ok { background: #E3F6E8; color: #1E8E3E; } .tag.diam { background: #FDE7E5; color: #B3261E; } .tag.baru { background: #EFE6FB; color: #6A1FB8; }
+  .ahli a { flex: none; padding: 8px 12px; border-radius: 999px; background: #25D366; color: #fff; font-size: 12.5px; font-weight: 700; text-decoration: none; }
+  .kosong { font-size: 14px; color: #5E4C7A; line-height: 1.5; }
+  .nota { font-size: 12px; color: #5E4C7A; line-height: 1.5; margin-top: 8px; }
+  .row { display: flex; gap: 10px; } .row button { margin-top: 0; }
+  .ghost { background: #EFE6FB; color: #4A148C; }
+  #ver { display: block; margin: 18px auto 0; width: auto; padding: 6px 12px; border: 1px solid rgba(155,107,214,.35); background: transparent; color: #5E4C7A; font-size: 11px; font-weight: 600; }
+  .hide { display: none; }
+  .bu { display: flex; align-items: center; gap: 14px; }
+  .bu .n { font-size: 40px; font-weight: 800; color: #6A1FB8; min-width: 56px; text-align: center; }
+  .gred { display: flex; gap: 12px; align-items: center; background: linear-gradient(140deg, #6A1FB8, #9B5DE5); color: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .gred .e { font-size: 34px; } .gred b { font-size: 17px; } .gred span { font-size: 13px; opacity: .92; }
+  .tab3 { border: 1px solid #EFE6FB; border-radius: 14px; overflow: hidden; font-size: 13.5px; }
+  .tab3 > div { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; padding: 8px 10px; border-top: 1px solid #EFE6FB; }
+  .tab3 > div:first-child { border-top: 0; background: #F7F1FF; font-weight: 700; color: #4A148C; }
+  .tab3 > div span:not(:first-child) { text-align: center; font-weight: 700; }
+  .tab3 .kini { color: #6A1FB8; text-decoration: underline; }
+  .nilai h3 { font-size: 14.5px; color: #4A148C; margin: 14px 0 6px; }
+  .nilai p, .nilai li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .nilai ol { padding-left: 20px; margin: 0; }
+  .ls { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #EFE6FB; }
+  .ls:first-child { border-top: 0; }
+  .ls span { flex: 1; font-weight: 700; font-size: 14px; }
+  .ls button { width: auto; margin: 0; padding: 9px 14px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logos"><img src="logo-eastel.png" alt="" /><img src="logo-ess.png" alt="" /></div>
+  <h1>Dashboard Prestasi</h1>
+  <p class="sub" id="sub">Prestasi page anda bulan ni, dikemas kini setiap kali dibuka.</p>
+
+  <div class="card" id="masuk">
+    <h2>Untuk pemilik page sahaja</h2>
+    <label for="w">Nombor WhatsApp page</label>
+    <input id="w" inputmode="tel" placeholder="Contoh: 0123456789" />
+    <label for="kod">Kod Akses</label>
+    <input id="kod" type="password" placeholder="Kod akses dari upline" autocomplete="off" />
+    <button id="go" type="button">Buka Dashboard</button>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div id="dash" class="hide">
+    <div class="grid" id="kpi"></div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>🎯 Sasaran bulan ni</h2>
+      <div id="sasar"></div>
+    </div>
+
+    <div class="card">
+      <h2>💼 Business User berdaftar bulan ni</h2>
+      <div class="bu"><div class="n" id="buN">0</div><div class="row" style="flex:1;margin:0"><button id="buTambah" type="button">+1 BU daftar</button><button id="buTolak" type="button" class="ghost">−1</button></div></div>
+      <p class="kosong" id="buNota" style="margin:8px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <h2 id="tajukK">🧭 Penilaian Kitaran 3 Bulan</h2>
+      <p class="kosong" id="subK" style="margin:-6px 0 10px"></p>
+      <div id="nilaiK" class="nilai"></div>
+    </div>
+
+    <div class="card hide" id="lepasK">
+      <h2 id="tajukL"></h2>
+      <p class="kosong" style="margin:-6px 0 10px">Penilaian ini hilang selepas 7 hari pertama kitaran baru.</p>
+      <div id="nilaiL" class="nilai"></div>
+    </div>
+
+    <div class="card">
+      <h2>🔻 Corong prospek</h2>
+      <div id="corong"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+
+    <div class="card">
+      <h2>📍 Sumber pelawat</h2>
+      <div id="sumber"></div>
+      <div class="tip" id="tipS"></div>
+    </div>
+
+    <div class="card">
+      <h2>👥 Ahli baru melalui Panduan anda</h2>
+      <div id="ahli"></div>
+    </div>
+
+    <div class="row">
+      <button id="semula" type="button">🔄 Semak semula</button>
+      <button id="keluar" type="button" class="ghost">Tukar nombor</button>
+    </div>
+    <p class="nota">Kongsi = berapa kali butang Kongsi ditekan dari page anda (WhatsApp tak dedahkan berapa orang terima). Pelawat dikira sekali sehari bagi setiap telefon, telefon pemilik tak dikira. Klik dikira sekali bagi setiap lawatan. Data mula dikira dari Versi v18. Penilaian ikut kitaran 3 bulan (Jan–Mac, Apr–Jun, Jul–Sep, Okt–Dis); data kitaran lama dipadam automatik.</p>
+  </div>
+  <button id="ver" type="button">Versi Page d4 · 27.12.2026</button>
+</div>
+<script>
+(function () {
+  var DASH = "https://script.google.com/macros/s/AKfycbwdTCoxG9xfVhbpFB56h9MyzEbr8L_9CdEEjjDFDMDCiiJ5n2MhHg49izQnfdiVsSuawg/exec";
+  var PENDEK = "https://script.google.com/macros/s/AKfycbzM7OoSEggXuazWn6m6PX0Y08fn2da41Ei5oL6PICgMHadF7KMv28M80tYZuxVroIXH/exec";
+  var SUMBER = [["wa", "💬 WhatsApp"], ["fb", "📘 Facebook"], ["tt", "🎵 TikTok"], ["th", "🧵 Threads"], ["lain", "🌐 Lain / terus"]];
+  var KOD = "https://script.google.com/macros/s/AKfycbzM7OoSEggXuazWn6m6PX0Y08fn2da41Ei5oL6PICgMHadF7KMv28M80tYZuxVroIXH/exec";
+  var SASAR = 5;
+  var BULAN = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+  function $(i) { return document.getElementById(i); }
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function nombor(x) { var w = String(x || "").replace(/\D/g, ""); if (w.charAt(0) === "0") w = "6" + w; return /^601\d{8,9}$/.test(w) ? w : ""; }
+  function cantik(w) { var l = w.slice(1), r = l.slice(3); return l.slice(0, 3) + "-" + r.slice(0, r.length - 4) + " " + r.slice(-4); }
+  var P = new URLSearchParams(location.search);
+  var W = nombor(P.get("w")) || ls("ess-dash-owner") || "";
+  if (W) $("w").value = "0" + W.slice(1);
+  function sah(w) { return w && (ls("ess-dash-owner") === w || ls("ess-notif-owner") === w || ls("ess-dash-sah") === "1"); }
+
+  $("go").addEventListener("click", function () {
+    var w = nombor($("w").value), kod = $("kod").value.trim();
+    $("err").textContent = "";
+    if (!w) { $("err").textContent = "Nombor WhatsApp tak betul. Contoh: 0123456789"; return; }
+    if (!kod) { $("err").textContent = "Masukkan kod akses."; return; }
+    $("go").textContent = "Menyemak...";
+    fetch(KOD + "?action=kod&kod=" + encodeURIComponent(kod)).then(function (r) { return r.json(); }).then(function (j) {
+      $("go").textContent = "Buka Dashboard";
+      if (!j || !j.ok) { $("err").textContent = "Kod akses salah. Tanya upline anda."; return; }
+      ls("ess-dash-sah", "1"); ls("ess-dash-owner", w); W = w; buka();
+    }).catch(function () { $("go").textContent = "Buka Dashboard"; $("err").textContent = "Tak dapat sambung. Semak internet dan cuba lagi."; });
+  });
+  $("keluar").addEventListener("click", function () { $("dash").className = "hide"; $("masuk").className = "card"; $("kod").value = ""; ls("ess-dash-sah", null); });
+  $("semula").addEventListener("click", function () { buka(); });
+  $("ver").addEventListener("click", function () { fetch(location.pathname, { cache: "reload" }).catch(function () {}).then(function () { location.reload(); }); });
+
+  function banding(a, b) {
+    if (!b && !a) return '<div class="v sama">Bulan lepas: 0</div>';
+    if (a > b) return '<div class="v naik">▲ ' + (a - b) + ' dari bulan lepas (' + b + ')</div>';
+    if (a < b) return '<div class="v turun">▼ bulan lepas ' + b + '</div>';
+    return '<div class="v sama">= sama macam bulan lepas</div>';
+  }
+  function kpi(i, n, l, lepas) { return '<div class="kpi"><div class="i">' + i + '</div><div class="n">' + n + '</div><div class="l">' + l + '</div>' + (lepas === null ? "" : banding(n, lepas)) + '</div>'; }
+  function bar(t, n, max, cls, kanan) {
+    var pc = max ? Math.min(100, Math.round(n / max * 100)) : 0;
+    return '<div class="bar ' + (cls || "") + '"><div class="t"><span>' + t + '</span><span>' + (kanan || n) + '</span></div><div class="b"><i data-w="' + pc + '"></i></div></div>';
+  }
+  function hidupBar() { setTimeout(function () { [].forEach.call(document.querySelectorAll(".bar i"), function (i) { i.style.width = i.getAttribute("data-w") + "%"; }); }, 60); }
+  function hariLalu(ms) { return ms ? Math.floor((Date.now() - ms) / 86400000) : 999; }
+  function tarikh(ms) { var d = new Date(ms); return d.getDate() + " " + BULAN[d.getMonth()].slice(0, 3) + " " + d.getFullYear(); }
+
+  /* ===== Penilaian Kitaran 3 Bulan ===== */
+  var NAMAK = ["Jan–Mac", "Apr–Jun", "Jul–Sep", "Okt–Dis"];
+  function namaKit(m) { var p = m.split("-"); return NAMAK[Math.floor((+p[1] - 1) / 3)] + " " + p[0]; }
+  function blnPendek(m) { return BULAN[+m.split("-")[1] - 1].slice(0, 3); }
+  function buOf(x) { return Math.max(+x.bu || 0, +x.ahli || 0); }
+  function nilai(kit, akhir, senyap) {
+    var B = kit.bulan.slice(0, akhir ? 3 : kit.ke), n = B.length;
+    var T = { kongsi: 0, lawat: 0, chat: 0, join: 0, order: 0, bu: 0 }, src = { wa: 0, fb: 0, tt: 0, th: 0 };
+    B.forEach(function (x) { ["kongsi", "lawat", "chat", "join", "order"].forEach(function (k) { T[k] += +x[k] || 0; }); T.bu += buOf(x); var s = x.sumber || {}; for (var k in src) src[k] += +s[k] || 0; });
+    var bus = B.map(buOf), avg = T.bu / n, capai = bus.filter(function (v) { return v >= SASAR; }).length;
+    var penuh = akhir ? 3 : n - 1; /* bulan yang dah tamat */
+    var g;
+    if (T.bu === 0 && T.kongsi === 0 && T.lawat === 0) g = ["🚀", "Fasa Permulaan", "Belum ada aktiviti direkod dalam kitaran ni."];
+    else if (penuh > 0 && bus.slice(0, penuh).every(function (v) { return v >= SASAR; })) g = ["🏆", "Juara Konsisten", "Setiap bulan yang dah tamat capai " + SASAR + " Business User. Ini tahap yang ramai cuba kejar."];
+    else if (avg >= 3) g = ["🔥", "Hampir Sampai", "Purata " + avg.toFixed(1) + " Business User sebulan. Sikit lagi untuk konsisten " + SASAR + " sebulan."];
+    else if (T.bu >= 1) g = ["🌱", "Sedang Membina", "Dah ada " + T.bu + " Business User dalam kitaran ni. Asas dah ada, sekarang bina rentak."];
+    else g = ["🚀", "Fasa Permulaan", "Aktiviti dah bermula tapi belum ada Business User berdaftar. Ini normal di awal, teruskan."];
+    var tren = "";
+    if (n >= 2) { var a = bus[n - 2] + (+B[n - 2].kongsi || 0) / 10, b = bus[n - 1] + (+B[n - 1].kongsi || 0) / 10;
+      tren = b > a ? "📈 Aktiviti " + blnPendek(B[n - 1].bulan) + " lebih baik dari " + blnPendek(B[n - 2].bulan) + "." : b < a ? "📉 Aktiviti " + blnPendek(B[n - 1].bulan) + " menurun berbanding " + blnPendek(B[n - 2].bulan) + "." : "➖ Aktiviti sama dengan bulan sebelumnya."; }
+    var r = { lpk: T.lawat / Math.max(T.kongsi, 1), cpl: T.chat / Math.max(T.lawat, 1), jpc: T.join / Math.max(T.chat, 1), bpj: T.bu / Math.max(T.join, 1) };
+    var kpb = T.kongsi / n, fokus, cad = [];
+    if (kpb < 20) { fokus = "Pendedahan (kongsi page)"; cad.push("Kongsi page sekurang-kurangnya <b>sekali sehari</b>: status WhatsApp + 2 group aktif. Purata anda sekarang " + Math.round(kpb) + " kali sebulan.", "Post link page yang sama di Facebook, TikTok dan Threads juga, supaya page sampai ke orang baru, bukan kenalan sama sahaja. Robot kenal sendiri pelawat datang dari mana."); }
+    else if (r.lpk < 2) { fokus = "Ayat kongsi"; cad.push("Ramai kali kongsi tapi sedikit yang buka. Mulakan ayat dengan <b>masalah prospek</b>, contoh: <i>“Bil telefon mahal? Tanya robot ni, dia cadangkan pelan sesuai.”</i>", "Tukar ayat dan gambar setiap minggu. Orang abaikan post yang sama."); }
+    else if (r.cpl < 0.15) { fokus = "Ajak chat robot"; cad.push("Pelawat datang tapi kurang chat. Dalam setiap post, ajak terus: <i>“Tekan robot dalam page, tanya apa saja.”</i>", "Cuba sendiri Robot ESS dari telefon kawan, pastikan anda faham soalan yang dia tanya."); }
+    else if (r.jpc < 0.1) { fokus = "Ajak join bisnes"; cad.push("Ramai chat pasal simkad, kurang yang tanya bisnes. Selang-seli post simkad dengan post <b>peluang jadi Business User</b>.", "Kongsi kisah sebenar anda: kenapa anda mula dan apa yang anda belajar. Tanpa janji pendapatan."); }
+    else if (r.bpj < 0.3) { fokus = "Susulan closing"; cad.push("Prospek dah klik WhatsApp join, tapi kurang yang daftar. Balas dalam <b>5 minit</b> dan susul semula dalam 24 jam dan 3 hari.", "Hantar link Panduan Ahli Baru selepas mereka daftar, supaya mereka nampak langkah seterusnya."); }
+    else { fokus = "Gandakan melalui team"; cad.push("Corong anda sihat. Ajar ahli baru buat rutin sama: kongsi sehari sekali + balas cepat.", "Sasarkan setiap ahli baru dapat Business User pertama mereka dalam bulan pertama."); }
+    var top = null; for (var k in src) if (src[k] > 0 && (!top || src[k] > src[top])) top = k;
+    var NS = { wa: "WhatsApp", fb: "Facebook", tt: "TikTok", th: "Threads" };
+    if (top) cad.push("Pelawat paling ramai datang dari <b>" + NS[top] + "</b>. Kekalkan di situ, dan uji satu platform lain selama 2 minggu.");
+    if (senyap) cad.push(senyap + " ahli anda senyap lebih 7 hari. Tegur mereka hari ni, tanya apa yang tersekat.");
+    /* sasaran ikut kadar sendiri */
+    var pj = Math.max(r.bpj, 0.2), pc = Math.max(r.jpc, 0.1), pl = Math.max(r.cpl, 0.1), pk = Math.max(r.lpk, 1);
+    if (!T.join) pj = 0.3; if (!T.chat) pc = 0.15; if (!T.lawat) pl = 0.2; if (!T.kongsi) pk = 2;
+    var nJ = Math.ceil(SASAR / Math.min(pj, 1)), nC = Math.ceil(nJ / Math.min(pc, 1)), nL = Math.ceil(nC / Math.min(pl, 1)), nK = Math.ceil(nL / pk);
+    var plan = !T.lawat ? "Pelan dikira ikut kadar anda sendiri bila dah ada pelawat. Mula dengan kongsi page sekali sehari." : "Untuk " + SASAR + " Business User sebulan, ikut kadar anda sendiri lebih kurang: <b>" + nK + " kongsi</b> (" + Math.max(1, Math.ceil(nK / 30)) + " sehari) → " + nL + " pelawat → " + nC + " chat robot → " + nJ + " klik WhatsApp join.";
+    var mot;
+    if (g[1] === "Juara Konsisten") mot = "Anda bukti rutin kecil yang konsisten menang. Sekarang giliran anda bawa team ke tahap sama. Kekalkan api ni! 🏆";
+    else if (g[1] === "Hampir Sampai") mot = "Jarak anda dengan " + SASAR + " sebulan tinggal sedikit. Fokus satu perkara: <b>" + fokus.toLowerCase() + "</b>. Konsisten 30 hari, hasilnya berbeza. 🔥";
+    else if (g[1] === "Sedang Membina") mot = "Setiap Business User pertama adalah yang paling susah, dan anda dah lepasi. Ulang apa yang berjaya, buang yang tak jalan. Rentak akan datang. 🌱";
+    else mot = "Semua yang berjaya bermula dari kosong. Mulakan dengan satu kongsi hari ni, satu lagi esok. Robot ESS jaga prospek 24 jam untuk anda. 🚀";
+    if (tren.indexOf("📉") === 0) mot += " Bulan ni menurun sedikit, itu biasa. Yang penting bangkit semula minggu ni.";
+    var jadual = '<div class="tab3"><div class="h"><span></span>' + kit.bulan.map(function (x, i) { return '<span' + (!akhir && i === kit.ke - 1 ? ' class="kini"' : '') + '>' + blnPendek(x.bulan) + '</span>'; }).join("") + '</div>' +
+      [["💼 Business User", function (x) { return buOf(x); }], ["📤 Kongsi", "kongsi"], ["👀 Pelawat", "lawat"], ["🤖 Chat robot", "chat"], ["💬 Klik join", "join"]].map(function (rw) {
+        return '<div><span>' + rw[0] + '</span>' + kit.bulan.map(function (x, i) { var masa = akhir || i < kit.ke; var v = typeof rw[1] === "function" ? rw[1](x) : +x[rw[1]] || 0; return '<span>' + (masa ? v + (rw[1] !== "kongsi" && typeof rw[1] === "function" && v >= SASAR ? "🏆" : "") : "–") + '</span>'; }).join("") + '</div>';
+      }).join("") + '</div>';
+    return '<div class="gred"><div class="e">' + g[0] + '</div><div><b>' + g[1] + '</b><br><span>' + g[2] + '</span></div></div>' + jadual +
+      '<h3>📝 Penilaian</h3><p>' + capai + ' dari ' + n + ' bulan capai ' + SASAR + ' Business User. Jumlah kitaran: ' + T.bu + ' Business User. ' + tren + ' Fokus utama: <b>' + fokus + '</b>.</p>' +
+      '<h3>💡 Cadangan</h3><ol>' + cad.map(function (c) { return "<li>" + c + "</li>"; }).join("") + '</ol>' +
+      '<h3>🎯 Pelan ' + SASAR + ' Business User</h3><p>' + plan + '</p>' +
+      '<div class="tip">' + mot + '</div>';
+  }
+  function lukisNilai(o) {
+    var K = o.kitaran; if (!K) { $("nilaiK").parentNode.classList.add("hide"); return; }
+    var senyap = (o.ahli || []).filter(function (a) { return hariLalu(a.akhir || a.masuk) > 7; }).length;
+    $("tajukK").textContent = "🧭 Penilaian Kitaran " + namaKit(K.mula);
+    $("subK").textContent = "Bulan " + K.ke + " dari 3 · dikemas kini setiap kali dibuka · kitaran baru bermula dari kosong selepas 3 bulan";
+    $("nilaiK").innerHTML = nilai(K, false, senyap);
+    var L = o.kitaranLepas;
+    if (L) { $("lepasK").classList.remove("hide"); $("tajukL").textContent = "📜 Penilaian akhir " + namaKit(L.mula); $("nilaiL").innerHTML = nilai(L, true, 0); }
+    else $("lepasK").classList.add("hide");
+    var kini = K.bulan[K.ke - 1] || {};
+    $("buN").textContent = buOf(kini);
+    $("buNota").innerHTML = "Ahli yang jana page melalui Panduan anda dikira automatik (" + (+kini.ahli || 0) + "). Tekan <b>+1</b> setiap kali seorang Business User berdaftar di EastelCore. Dashboard ambil nombor yang lebih tinggi. Rekod manual: " + (+kini.bu || 0) + ".";
+  }
+  function tandaBU(d) {
+    var bt = d > 0 ? $("buTambah") : $("buTolak"); bt.disabled = true;
+    fetch(DASH + "?act=ev&e=bu&w=" + W + "&d=" + d + "&t=" + Date.now()).catch(function () {}).then(function () { bt.disabled = false; buka(); });
+  }
+  function lukis(o) {
+    var k = o.kini || {}, l = o.lepas || {};
+    var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kuala_Lumpur" }));
+    var baki = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate();
+    $("sub").innerHTML = (o.nama ? "<b>" + esc(o.nama) + "</b> · " : "") + cantik(W) + (o.id ? " · " + esc(o.id) : "") + "<br>" + BULAN[now.getMonth()] + " " + now.getFullYear() + " · baki " + baki + " hari";
+    var klik = (+k.order || 0) + (+k.join || 0) + (+k.wa || 0);
+    $("kpi").innerHTML =
+      kpi("📤", +k.kongsi || 0, "Kongsi page", +l.kongsi || 0) +
+      kpi("👀", +k.lawat || 0, "Pelawat page", +l.lawat || 0) +
+      kpi("🤖", +k.chat || 0, "Chat Robot ESS", +l.chat || 0) +
+      kpi("📱", +k.order || 0, "Klik WhatsApp beli simkad", +l.order || 0) +
+      kpi("💼", +k.join || 0, "Klik WhatsApp join bisnes", +l.join || 0) +
+      kpi("🌱", +o.ahliBulan || 0, "Ahli baru jana link (jumlah " + (+o.ahliJumlah || 0) + ")", null);
+    function sasar(t, n) {
+      var lebih = n >= SASAR;
+      return bar(t, n, SASAR, lebih ? "gold" : "", n + " / " + SASAR + (lebih ? " 🏆" : ""));
+    }
+    $("sasar").innerHTML = sasar("📱 Prospek simkad (klik WhatsApp)", +k.order || 0) + sasar("💼 Prospek bisnes (klik WhatsApp)", +k.join || 0) + sasar("🌱 Ahli baru ada page sendiri", +o.ahliBulan || 0) + (o.kitaran ? sasar("💼 Business User berdaftar", buOf(o.kitaran.bulan[o.kitaran.ke - 1] || {})) : "");
+    var lw = +k.lawat || 0, ch = +k.chat || 0;
+    function pc(a, b) { return b ? Math.round(a / b * 100) + "%" : "-"; }
+    $("corong").innerHTML = bar("👀 Pelawat", lw, Math.max(lw, 1), "", lw) +
+      bar("🤖 Chat robot", ch, Math.max(lw, 1), "", ch + " (" + pc(ch, lw) + ")") +
+      bar("💬 Klik WhatsApp", klik, Math.max(lw, 1), "gold", klik + " (" + pc(klik, lw) + ")");
+    var tip;
+    if (!(+k.kongsi) && !lw) tip = "💡 Mula hari ni: tekan butang <b>Kongsi</b> di page anda, hantar ke status WhatsApp dan 3 group aktif. Robot ESS jaga prospek yang masuk.";
+    else if (lw < 20) tip = "💡 Pelawat masih sikit. Kongsi page sekurang-kurangnya <b>1 kali sehari</b> (status WhatsApp + 1 group). Lebih ramai pelawat, lebih banyak peluang closing.";
+    else if (ch / lw < 0.15) tip = "💡 Ramai tengok tapi kurang chat robot. Dalam ayat kongsi, ajak terus: <i>“Tanya robot dalam page tu, dia kira jimat bil awak.”</i>";
+    else if (klik / Math.max(ch, 1) < 0.3) tip = "💡 Ramai chat tapi kurang klik WhatsApp. Susul prospek yang tanya, dan pastikan anda balas WhatsApp dengan cepat.";
+    else tip = "🔥 Corong anda sihat! Teruskan kongsi setiap hari dan bantu ahli baru buat benda sama.";
+    $("tip").innerHTML = tip;
+    var S = k.sumber || {}, js = 0, top = null;
+    SUMBER.forEach(function (x) { js += +S[x[0]] || 0; if (x[0] !== "lain" && (+S[x[0]] || 0) > (top ? +S[top[0]] || 0 : 0)) top = x; });
+    $("sumber").innerHTML = SUMBER.map(function (x) { var v = +S[x[0]] || 0; return bar(x[1], v, Math.max(js, 1), x[0] === (top && top[0]) ? "gold" : "", v + (js ? " (" + Math.round(v / js * 100) + "%)" : "")); }).join("");
+    $("tipS").innerHTML = !js ? "💡 Belum ada rekod sumber bulan ni. Post link page anda ke WhatsApp, Facebook, TikTok dan Threads. Satu link je, robot kenal sendiri pelawat datang dari mana." :
+      top ? "🔥 Paling banyak pelawat datang dari <b>" + top[1].replace(/^\S+\s/, "") + "</b>. Fokus post di situ, dan cuba platform yang masih kosong." :
+      "💡 Kebanyakan pelawat buka link terus (contoh dari SMS atau link disalin). Teruskan post di WhatsApp, Facebook, TikTok dan Threads.";
+    var A = o.ahli || [];
+    if (!A.length) $("ahli").innerHTML = '<p class="kosong">Belum ada ahli baru jana link melalui Panduan anda. Bila ahli baru tekan <b>Jana Link Saya</b> dalam Panduan Ahli Baru dari link anda, nama mereka keluar di sini.</p>';
+    else $("ahli").innerHTML = A.map(function (a) {
+      var lama = hariLalu(a.akhir), baru = hariLalu(a.masuk) <= 3;
+      var tag = baru ? '<span class="tag baru">Baru</span>' : lama > 7 ? '<span class="tag diam">Senyap ' + (lama >= 999 ? "" : lama + " hari") + '</span>' : '<span class="tag ok">Aktif</span>';
+      var msg = !baru && lama > 7 ? "Salam " + a.n + ", apa khabar? Saya tengok page Eastel awak senyap sikit. Jom kongsi hari ni, kalau perlu bantuan saya ada 😊" : "Salam " + a.n + ", tahniah dah ada page sendiri! 🎉 Ada apa-apa saya boleh bantu?";
+      return '<div class="ahli"><div class="x"><b>' + esc(a.n || "Ahli") + tag + '</b><small>' + esc(a.id || "") + " · masuk " + tarikh(a.masuk) + '</small><small>Bulan ni: 👀 ' + (+a.lawat || 0) + " · 📤 " + (+a.kongsi || 0) + " · 💬 " + ((+a.order || 0) + (+a.join || 0)) + '</small></div><a href="https://wa.me/' + esc(a.w) + "?text=" + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Tegur</a></div>';
+    }).join("");
+    hidupBar();
+  }
+
+  function linkKhas(o) {
+    if (!$("linkS")) return;
+    var base = location.href.replace(/prestasi\.html.*$/, "").replace(/[?#].*$/, "");
+    var n = P.get("n") || o.nama || "", id = (P.get("id") || o.id || "").toUpperCase();
+    var full = base + "?n=" + encodeURIComponent(n) + "&w=" + W + "&id=" + encodeURIComponent(id);
+    $("linkS").innerHTML = SUMBER.slice(0, 4).map(function (x) { return '<div class="ls"><span>' + x[1] + '</span><button type="button" data-s="' + x[0] + '">Salin link</button></div>'; }).join("");
+    [].forEach.call($("linkS").querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        var s = b.getAttribute("data-s"), url = full + "&s=" + s, key = "ess-pendek:" + url;
+        b.textContent = "Sekejap...";
+        var ada = ""; try { ada = localStorage.getItem(key) || ""; } catch (e) {}
+        var dapat = ada ? Promise.resolve(ada) : !id ? Promise.resolve(url) :
+          fetch(PENDEK + "?action=pendek&url=" + encodeURIComponent(url) + "&alias=" + encodeURIComponent("eastelsuccesssystem-" + id.replace(/[^A-Za-z0-9]/g, "") + s))
+            .then(function (r) { return r.json(); }).then(function (p) { if (p && p.ok && p.link) { try { localStorage.setItem(key, p.link); } catch (e) {} return p.link; } return url; }).catch(function () { return url; });
+        dapat.then(function (u) {
+          function siap() { b.textContent = "✅ Disalin"; setTimeout(function () { b.textContent = "Salin link"; }, 2000); }
+          function alt() { window.prompt("Salin link ini:", u); b.textContent = "Salin link"; }
+          if (navigator.clipboard) navigator.clipboard.writeText(u).then(siap, alt); else alt();
+        });
+      });
+    });
+  }
+  setTimeout(function () { var a = $("buTambah"), b = $("buTolak"); if (a) a.addEventListener("click", function () { tandaBU(1); }); if (b) b.addEventListener("click", function () { if (confirm("Tolak 1 Business User?")) tandaBU(-1); }); }, 0);
+  function buka() {
+    $("masuk").className = "hide"; $("dash").className = "";
+    $("kpi").innerHTML = '<div class="kpi" style="grid-column:1/-1"><div class="l">Sedang ambil rekod...</div></div>';
+    fetch(DASH + "?act=dash&w=" + W + "&t=" + Date.now()).then(function (r) { return r.json(); })
+      .then(function (o) { if (!o || !o.ok) throw new Error("x"); lukis(o); lukisNilai(o); linkKhas(o); })
+      .catch(function () { $("kpi").innerHTML = '<div class="kpi" style="grid-column:1/-1"><div class="l">Tak dapat ambil rekod. Tekan Semak semula sekejap lagi.</div></div>'; });
+  }
+  if (sah(W)) buka();
+})();
+</script>
+</body>
+</html>
