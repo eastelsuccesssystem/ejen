@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="ess-page-ver" content="g1" />
+<meta name="theme-color" content="#12062c" />
+<title>Eastel Success System</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #12062c; color: #fff; font: 600 19px/1.5 Poppins, Inter, Arial, sans-serif; }
+  .box { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  .ikon { font-size: 64px; animation: d 1.2s ease-in-out infinite; }
+  @keyframes d { 50% { transform: scale(1.15); } }
+  h1 { font-size: 24px; margin: 16px 0 8px; }
+  p { margin: 0; color: #d9c9ff; }
+  a.b { display: none; margin-top: 24px; background: #25D366; color: #fff; text-decoration: none; padding: 16px 28px; border-radius: 16px; font-size: 20px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="ikon">🤝</div>
+  <h1>Sedang cari ejen untuk anda...</h1>
+  <p>Sekejap ya, 2–3 saat sahaja.</p>
+  <a class="b" id="b" href="./">👉 Teruskan</a>
+</div>
+<script>
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbwdTCoxG9xfVhbpFB56h9MyzEbr8L_9CdEEjjDFDMDCiiJ5n2MhHg49izQnfdiVsSuawg/exec";
+  var BOS = "./?n=Fikri&w=601176069766&id=E-0080588";
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var P = new URLSearchParams(location.search);
+  var r = (P.get("r") || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 15);
+  var v = ls("ess-v"); if (!v) { v = Math.random().toString(36).slice(2, 12); ls("ess-v", v); }
+  var pergi = false;
+  function ke(u) { if (pergi) return; pergi = true; document.getElementById("b").href = u; location.replace(u); }
+  setTimeout(function () { document.getElementById("b").style.display = "inline-block"; }, 6000);
+
+  /* Pelawat yang dah ada ejen: terus ke ejen yang sama */
+  var lama = null;
+  try { lama = JSON.parse(ls("ess-rot") || "null"); } catch (e) {}
+  if (!lama) try { var s = JSON.parse(ls("ess-ejen") || "null"); if (s && s.w) lama = { w: s.w, url: "./" }; } catch (e) {}
+  if (lama && lama.url) {
+    if (r) try { fetch(API + "?act=rgo&s=1&r=" + encodeURIComponent(r) + "&v=" + v, { mode: "no-cors", keepalive: true }); } catch (e) {}
+    setTimeout(function () { ke(lama.url); }, r ? 400 : 0);
+    return;
+  }
+  var masa = setTimeout(function () { ke(BOS); }, 9000);
+  fetch(API + "?act=rgo&r=" + encodeURIComponent(r) + "&v=" + v + "&t=" + Date.now())
+    .then(function (x) { return x.json(); })
+    .then(function (j) {
+      clearTimeout(masa);
+      if (!j || !j.ok || !j.url) return ke(BOS);
+      ls("ess-rot", JSON.stringify({ w: j.w, url: j.url, t: Date.now() }));
+      ke(j.url);
+    })
+    .catch(function () { clearTimeout(masa); ke(BOS); });
+})();
+</script>
+</body>
+</html>
